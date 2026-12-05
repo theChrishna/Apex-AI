@@ -1,5 +1,5 @@
 import { Bar, BarChart, CartesianGrid, Cell, LabelList, Line, LineChart, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
-import { NODES, NodeId, State, fmtTime, isoMs } from "../api";
+import { NODES, NodeId, State, fmtClock, fmtTime, isoMs, localTzName } from "../api";
 import { SLOW_MS } from "../derive";
 
 /** Fixed per service, so a colour always means the same service. Dash pattern is the second cue for colour-blind readers. */
@@ -10,7 +10,7 @@ export const SERIES: Record<NodeId, { color: string; dash?: string }> = {
   ratings: { color: "var(--series-4)" },
 };
 const tick = { fill: "var(--muted)", fontSize: 11 };
-const clock = (t: number) => new Date(t).toISOString().slice(11, 19);
+const tz = localTzName();
 
 function Swatch({ n }: { n: NodeId }) {
   return <svg width="20" height="8" aria-hidden="true"><line x1="0" y1="4" x2="20" y2="4" stroke={SERIES[n].color} strokeWidth="2.5" strokeDasharray={SERIES[n].dash} /></svg>;
@@ -36,7 +36,7 @@ function RiskTip({ active, payload, label }: { active?: boolean; payload?: { dat
   const at = (n: NodeId) => payload.find((p) => p.dataKey === n)?.value;
   return (
     <div className="chart-tip">
-      <b>{label !== undefined ? clock(label) : ""}Z</b>
+      <b>{label !== undefined ? `${fmtClock(label)} ${tz}` : ""}</b>
       {NODES.map((n) => { const v = at(n); return <span key={n}><em><Swatch n={n} />{n}</em>{v === undefined ? "n/a" : v.toFixed(3)}</span>; })}
     </div>
   );
@@ -57,7 +57,7 @@ export function RiskChart({ state }: { state: State | null }) {
           <ResponsiveContainer width="100%" height="100%">
             <LineChart data={data} margin={{ top: 18, right: 12, bottom: 0, left: -8 }}>
               <CartesianGrid vertical={false} stroke="var(--grid)" />
-              <XAxis dataKey="t" type="number" scale="time" domain={[from, to]} tickFormatter={clock} tick={tick} tickLine={false} axisLine={{ stroke: "var(--axis)" }} minTickGap={56} />
+              <XAxis dataKey="t" type="number" scale="time" domain={[from, to]} tickFormatter={fmtClock} tick={tick} tickLine={false} axisLine={{ stroke: "var(--axis)" }} minTickGap={56} />
               <YAxis domain={[0, 1]} ticks={[0, 0.25, 0.5, 0.75, 1]} tick={tick} tickLine={false} axisLine={false} width={44} />
               <ReferenceLine y={0.85} stroke="var(--axis)" label={{ value: "act 0.85", position: "insideTopLeft", fill: "var(--muted)", fontSize: 11 }} />
               <ReferenceLine y={0.6} stroke="var(--axis)" label={{ value: "release 0.60", position: "insideTopLeft", fill: "var(--muted)", fontSize: 11 }} />
@@ -112,7 +112,7 @@ export function EdgeChart({ state }: { state: State | null }) {
           </ResponsiveContainer>
         )}
       </div>
-      <p className="note">Snapshot {snap ? `${fmtTime(snap.ts)}Z` : "n/a"}. Istio histogram p95, so values are bucketed (e.g. 97.5, 241 ms). Amber means {SLOW_MS} ms or more.</p>
+      <p className="note">Snapshot {snap ? `${fmtTime(snap.ts)} ${tz}` : "n/a"}. Istio histogram p95, so values are bucketed (e.g. 97.5, 241 ms). Amber means {SLOW_MS} ms or more.</p>
     </>
   );
 }

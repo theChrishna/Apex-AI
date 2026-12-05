@@ -48,6 +48,7 @@ def main(argv=None):
     ap.add_argument("--prometheus-url", default="http://localhost:9090")
     ap.add_argument("--out", required=True)
     ap.add_argument("--interval", type=float, default=15.0)
+    ap.add_argument("--window", default="1m", help="Prometheus rate() window, e.g. 30s or 1m")
     ap.add_argument("--once", action="store_true", help="collect one snapshot and exit")
     ap.add_argument("--max-mb", type=float, default=50.0, help="rotate the output file when it passes this size (0 = never)")
     a = ap.parse_args(argv)
@@ -56,7 +57,7 @@ def main(argv=None):
     query = prom_query_fn(a.prometheus_url)
     while True:
         try:
-            snap = build_snapshot(query, a.namespace)
+            snap = build_snapshot(query, a.namespace, window=a.window)
             if snap:
                 append_snapshot(a.out, snap, int(a.max_mb * 1024 * 1024))
                 print(f"[{datetime.now():%H:%M:%S}] saved {len(snap['nodes'])} nodes, {len(snap['edges'])} edges "

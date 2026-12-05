@@ -1,0 +1,3772 @@
+{
+ "generated_by": "Frontend_v3/scripts/extract_recorded.py",
+ "fresh_run3": {
+  "file": "topo/results/phase4_fresh_run3.md",
+  "sha256": "ff896178500409ba7f28cbf0f2ed12940ea3589b12ae71d77965ecd63290729b",
+  "tables": [
+   {
+    "heading": "What the controller would do (persistence rule: 3 of 4 checks above 0.85)",
+    "header": [
+     "scorer",
+     "fault type",
+     "caught",
+     "wrong service first",
+     "median detection delay"
+    ],
+    "rows": [
+     [
+      "rule",
+      "abort",
+      "1/8",
+      "7",
+      "42 s"
+     ],
+     [
+      "rule",
+      "cpu",
+      "1/8",
+      "8",
+      "83 s"
+     ],
+     [
+      "rule",
+      "crash",
+      "2/8",
+      "7",
+      "137 s"
+     ],
+     [
+      "rule",
+      "delay",
+      "3/8",
+      "7",
+      "90 s"
+     ],
+     [
+      "baseline",
+      "abort",
+      "1/8",
+      "0",
+      "264 s"
+     ],
+     [
+      "baseline",
+      "cpu",
+      "2/8",
+      "0",
+      "121 s"
+     ],
+     [
+      "baseline",
+      "crash",
+      "3/8",
+      "1",
+      "74 s"
+     ],
+     [
+      "baseline",
+      "delay",
+      "3/8",
+      "4",
+      "79 s"
+     ],
+     [
+      "edge",
+      "abort",
+      "7/8",
+      "3",
+      "82 s"
+     ],
+     [
+      "edge",
+      "cpu",
+      "7/8",
+      "3",
+      "78 s"
+     ],
+     [
+      "edge",
+      "crash",
+      "8/8",
+      "1",
+      "69 s"
+     ],
+     [
+      "edge",
+      "delay",
+      "6/8",
+      "2",
+      "72 s"
+     ],
+     [
+      "mlp (5 seeds avg)",
+      "abort",
+      "0/8",
+      "0",
+      "n/a"
+     ],
+     [
+      "mlp (5 seeds avg)",
+      "cpu",
+      "2/8",
+      "1",
+      "72 s"
+     ],
+     [
+      "mlp (5 seeds avg)",
+      "crash",
+      "2/8",
+      "0",
+      "154 s"
+     ],
+     [
+      "mlp (5 seeds avg)",
+      "delay",
+      "2/8",
+      "1",
+      "123 s"
+     ]
+    ]
+   },
+   {
+    "heading": "What the controller would do (persistence rule: 3 of 4 checks above 0.85)",
+    "header": [
+     "scorer",
+     "normal hours",
+     "false-alarm onsets",
+     "per hour"
+    ],
+    "rows": [
+     [
+      "rule",
+      "0.69",
+      "18",
+      "26.19"
+     ],
+     [
+      "baseline",
+      "0.69",
+      "0",
+      "0.0"
+     ],
+     [
+      "edge",
+      "0.69",
+      "0",
+      "0.0"
+     ],
+     [
+      "mlp (5 seeds avg)",
+      "0.69",
+      "0",
+      "0.0"
+     ]
+    ]
+   },
+   {
+    "heading": "Per snapshot (steady fault snapshots and fault-free snapshots)",
+    "header": [
+     "scorer",
+     "fault type",
+     "AP",
+     "root cause ranked first",
+     "steady snapshots"
+    ],
+    "rows": [
+     [
+      "rule",
+      "abort",
+      "0.137",
+      "0.089",
+      "79"
+     ],
+     [
+      "rule",
+      "cpu",
+      "0.130",
+      "0.167",
+      "78"
+     ],
+     [
+      "rule",
+      "crash",
+      "0.165",
+      "0.095",
+      "79"
+     ],
+     [
+      "rule",
+      "delay",
+      "0.321",
+      "0.269",
+      "78"
+     ],
+     [
+      "rule",
+      "all",
+      "0.201",
+      "0.154",
+      "314"
+     ],
+     [
+      "baseline",
+      "abort",
+      "0.153",
+      "0.150",
+      "79"
+     ],
+     [
+      "baseline",
+      "cpu",
+      "0.231",
+      "0.249",
+      "78"
+     ],
+     [
+      "baseline",
+      "crash",
+      "0.370",
+      "0.463",
+      "79"
+     ],
+     [
+      "baseline",
+      "delay",
+      "0.319",
+      "0.270",
+      "78"
+     ],
+     [
+      "baseline",
+      "all",
+      "0.231",
+      "0.283",
+      "314"
+     ],
+     [
+      "edge",
+      "abort",
+      "0.709",
+      "0.788",
+      "79"
+     ],
+     [
+      "edge",
+      "cpu",
+      "0.219",
+      "0.254",
+      "78"
+     ],
+     [
+      "edge",
+      "crash",
+      "0.561",
+      "0.628",
+      "79"
+     ],
+     [
+      "edge",
+      "delay",
+      "0.622",
+      "0.696",
+      "78"
+     ],
+     [
+      "edge",
+      "all",
+      "0.512",
+      "0.592",
+      "314"
+     ],
+     [
+      "mlp (5 seeds avg)",
+      "abort",
+      "0.102",
+      "0.101",
+      "79"
+     ],
+     [
+      "mlp (5 seeds avg)",
+      "cpu",
+      "0.114",
+      "0.167",
+      "78"
+     ],
+     [
+      "mlp (5 seeds avg)",
+      "crash",
+      "0.314",
+      "0.203",
+      "79"
+     ],
+     [
+      "mlp (5 seeds avg)",
+      "delay",
+      "0.510",
+      "0.449",
+      "78"
+     ],
+     [
+      "mlp (5 seeds avg)",
+      "all",
+      "0.275",
+      "0.229",
+      "314"
+     ]
+    ]
+   },
+   {
+    "heading": "Per snapshot (steady fault snapshots and fault-free snapshots)",
+    "header": [
+     "scorer",
+     "false alarms per snapshot",
+     "fault-free snapshots"
+    ],
+    "rows": [
+     [
+      "rule",
+      "0.573",
+      "164"
+     ],
+     [
+      "baseline",
+      "0.000",
+      "164"
+     ],
+     [
+      "edge",
+      "0.000",
+      "164"
+     ],
+     [
+      "mlp (5 seeds avg)",
+      "0.000",
+      "164"
+     ]
+    ]
+   },
+   {
+    "heading": "Per snapshot (steady fault snapshots and fault-free snapshots)",
+    "header": [
+     "scorer",
+     "episode",
+     "type",
+     "service",
+     "caught",
+     "after s",
+     "first alarm"
+    ],
+    "rows": [
+     [
+      "rule",
+      "1",
+      "abort",
+      "cartservice",
+      "no",
+      "-",
+      "frontend"
+     ],
+     [
+      "rule",
+      "2",
+      "crash",
+      "recommendationservice",
+      "yes",
+      "198.7",
+      "frontend"
+     ],
+     [
+      "rule",
+      "3",
+      "delay",
+      "currencyservice",
+      "no",
+      "-",
+      "checkoutservice"
+     ],
+     [
+      "rule",
+      "4",
+      "crash",
+      "emailservice",
+      "no",
+      "-",
+      "frontend"
+     ],
+     [
+      "rule",
+      "5",
+      "crash",
+      "currencyservice",
+      "no",
+      "-",
+      "frontend"
+     ],
+     [
+      "rule",
+      "6",
+      "cpu",
+      "checkoutservice",
+      "no",
+      "-",
+      "frontend"
+     ],
+     [
+      "rule",
+      "7",
+      "cpu",
+      "productcatalogservice",
+      "no",
+      "-",
+      "frontend"
+     ],
+     [
+      "rule",
+      "8",
+      "abort",
+      "frontend",
+      "yes",
+      "42.5",
+      "frontend"
+     ],
+     [
+      "rule",
+      "9",
+      "delay",
+      "checkoutservice",
+      "yes",
+      "75.8",
+      "checkoutservice"
+     ],
+     [
+      "rule",
+      "10",
+      "crash",
+      "checkoutservice",
+      "no",
+      "-",
+      "frontend"
+     ],
+     [
+      "rule",
+      "11",
+      "crash",
+      "shippingservice",
+      "no",
+      "-",
+      "checkoutservice"
+     ],
+     [
+      "rule",
+      "12",
+      "delay",
+      "adservice",
+      "no",
+      "-",
+      "frontend"
+     ],
+     [
+      "rule",
+      "13",
+      "delay",
+      "productcatalogservice",
+      "no",
+      "-",
+      "frontend"
+     ],
+     [
+      "rule",
+      "14",
+      "cpu",
+      "currencyservice",
+      "no",
+      "-",
+      "frontend"
+     ],
+     [
+      "rule",
+      "15",
+      "cpu",
+      "shippingservice",
+      "no",
+      "-",
+      "frontend"
+     ],
+     [
+      "rule",
+      "16",
+      "cpu",
+      "emailservice",
+      "no",
+      "-",
+      "frontend"
+     ],
+     [
+      "rule",
+      "17",
+      "cpu",
+      "frontend",
+      "yes",
+      "82.8",
+      "checkoutservice"
+     ],
+     [
+      "rule",
+      "18",
+      "crash",
+      "productcatalogservice",
+      "no",
+      "-",
+      "frontend"
+     ],
+     [
+      "rule",
+      "19",
+      "crash",
+      "paymentservice",
+      "no",
+      "-",
+      "frontend"
+     ],
+     [
+      "rule",
+      "20",
+      "delay",
+      "paymentservice",
+      "yes",
+      "124.2",
+      "frontend"
+     ],
+     [
+      "rule",
+      "21",
+      "abort",
+      "emailservice",
+      "no",
+      "-",
+      "frontend"
+     ],
+     [
+      "rule",
+      "22",
+      "delay",
+      "recommendationservice",
+      "no",
+      "-",
+      "frontend"
+     ],
+     [
+      "rule",
+      "23",
+      "crash",
+      "cartservice",
+      "yes",
+      "74.4",
+      "cartservice"
+     ],
+     [
+      "rule",
+      "24",
+      "cpu",
+      "paymentservice",
+      "no",
+      "-",
+      "frontend"
+     ],
+     [
+      "rule",
+      "25",
+      "abort",
+      "shippingservice",
+      "no",
+      "-",
+      "frontend"
+     ],
+     [
+      "rule",
+      "26",
+      "abort",
+      "currencyservice",
+      "no",
+      "-",
+      "frontend"
+     ],
+     [
+      "rule",
+      "27",
+      "cpu",
+      "adservice",
+      "no",
+      "-",
+      "frontend"
+     ],
+     [
+      "rule",
+      "28",
+      "abort",
+      "adservice",
+      "no",
+      "-",
+      "frontend"
+     ],
+     [
+      "rule",
+      "29",
+      "abort",
+      "recommendationservice",
+      "no",
+      "-",
+      "checkoutservice"
+     ],
+     [
+      "rule",
+      "30",
+      "delay",
+      "emailservice",
+      "yes",
+      "89.5",
+      "frontend"
+     ],
+     [
+      "rule",
+      "31",
+      "abort",
+      "productcatalogservice",
+      "no",
+      "-",
+      "checkoutservice"
+     ],
+     [
+      "rule",
+      "32",
+      "delay",
+      "shippingservice",
+      "no",
+      "-",
+      "frontend"
+     ],
+     [
+      "baseline",
+      "1",
+      "abort",
+      "cartservice",
+      "no",
+      "-",
+      "-"
+     ],
+     [
+      "baseline",
+      "2",
+      "crash",
+      "recommendationservice",
+      "yes",
+      "198.7",
+      "frontend"
+     ],
+     [
+      "baseline",
+      "3",
+      "delay",
+      "currencyservice",
+      "yes",
+      "65.8",
+      "currencyservice"
+     ],
+     [
+      "baseline",
+      "4",
+      "crash",
+      "emailservice",
+      "no",
+      "-",
+      "-"
+     ],
+     [
+      "baseline",
+      "5",
+      "crash",
+      "currencyservice",
+      "no",
+      "-",
+      "-"
+     ],
+     [
+      "baseline",
+      "6",
+      "cpu",
+      "checkoutservice",
+      "no",
+      "-",
+      "-"
+     ],
+     [
+      "baseline",
+      "7",
+      "cpu",
+      "productcatalogservice",
+      "no",
+      "-",
+      "-"
+     ],
+     [
+      "baseline",
+      "8",
+      "abort",
+      "frontend",
+      "no",
+      "-",
+      "-"
+     ],
+     [
+      "baseline",
+      "9",
+      "delay",
+      "checkoutservice",
+      "no",
+      "-",
+      "-"
+     ],
+     [
+      "baseline",
+      "10",
+      "crash",
+      "checkoutservice",
+      "no",
+      "-",
+      "-"
+     ],
+     [
+      "baseline",
+      "11",
+      "crash",
+      "shippingservice",
+      "yes",
+      "52.4",
+      "shippingservice"
+     ],
+     [
+      "baseline",
+      "12",
+      "delay",
+      "adservice",
+      "yes",
+      "86.1",
+      "frontend"
+     ],
+     [
+      "baseline",
+      "13",
+      "delay",
+      "productcatalogservice",
+      "no",
+      "-",
+      "frontend"
+     ],
+     [
+      "baseline",
+      "14",
+      "cpu",
+      "currencyservice",
+      "no",
+      "-",
+      "-"
+     ],
+     [
+      "baseline",
+      "15",
+      "cpu",
+      "shippingservice",
+      "no",
+      "-",
+      "-"
+     ],
+     [
+      "baseline",
+      "16",
+      "cpu",
+      "emailservice",
+      "no",
+      "-",
+      "-"
+     ],
+     [
+      "baseline",
+      "17",
+      "cpu",
+      "frontend",
+      "yes",
+      "82.8",
+      "frontend"
+     ],
+     [
+      "baseline",
+      "18",
+      "crash",
+      "productcatalogservice",
+      "no",
+      "-",
+      "-"
+     ],
+     [
+      "baseline",
+      "19",
+      "crash",
+      "paymentservice",
+      "no",
+      "-",
+      "-"
+     ],
+     [
+      "baseline",
+      "20",
+      "delay",
+      "paymentservice",
+      "yes",
+      "78.8",
+      "paymentservice"
+     ],
+     [
+      "baseline",
+      "21",
+      "abort",
+      "emailservice",
+      "no",
+      "-",
+      "-"
+     ],
+     [
+      "baseline",
+      "22",
+      "delay",
+      "recommendationservice",
+      "no",
+      "-",
+      "frontend"
+     ],
+     [
+      "baseline",
+      "23",
+      "crash",
+      "cartservice",
+      "yes",
+      "74.4",
+      "cartservice"
+     ],
+     [
+      "baseline",
+      "24",
+      "cpu",
+      "paymentservice",
+      "no",
+      "-",
+      "-"
+     ],
+     [
+      "baseline",
+      "25",
+      "abort",
+      "shippingservice",
+      "no",
+      "-",
+      "-"
+     ],
+     [
+      "baseline",
+      "26",
+      "abort",
+      "currencyservice",
+      "no",
+      "-",
+      "-"
+     ],
+     [
+      "baseline",
+      "27",
+      "cpu",
+      "adservice",
+      "yes",
+      "159.7",
+      "adservice"
+     ],
+     [
+      "baseline",
+      "28",
+      "abort",
+      "adservice",
+      "yes",
+      "264.0",
+      "adservice"
+     ],
+     [
+      "baseline",
+      "29",
+      "abort",
+      "recommendationservice",
+      "no",
+      "-",
+      "-"
+     ],
+     [
+      "baseline",
+      "30",
+      "delay",
+      "emailservice",
+      "no",
+      "-",
+      "-"
+     ],
+     [
+      "baseline",
+      "31",
+      "abort",
+      "productcatalogservice",
+      "no",
+      "-",
+      "-"
+     ],
+     [
+      "baseline",
+      "32",
+      "delay",
+      "shippingservice",
+      "no",
+      "-",
+      "frontend"
+     ],
+     [
+      "edge",
+      "1",
+      "abort",
+      "cartservice",
+      "yes",
+      "59.4",
+      "cartservice"
+     ],
+     [
+      "edge",
+      "2",
+      "crash",
+      "recommendationservice",
+      "yes",
+      "62.5",
+      "recommendationservice"
+     ],
+     [
+      "edge",
+      "3",
+      "delay",
+      "currencyservice",
+      "yes",
+      "65.8",
+      "currencyservice"
+     ],
+     [
+      "edge",
+      "4",
+      "crash",
+      "emailservice",
+      "yes",
+      "129.9",
+      "emailservice"
+     ],
+     [
+      "edge",
+      "5",
+      "crash",
+      "currencyservice",
+      "yes",
+      "57.6",
+      "currencyservice"
+     ],
+     [
+      "edge",
+      "6",
+      "cpu",
+      "checkoutservice",
+      "yes",
+      "61.0",
+      "checkoutservice"
+     ],
+     [
+      "edge",
+      "7",
+      "cpu",
+      "productcatalogservice",
+      "yes",
+      "89.8",
+      "checkoutservice"
+     ],
+     [
+      "edge",
+      "8",
+      "abort",
+      "frontend",
+      "yes",
+      "57.7",
+      "frontend"
+     ],
+     [
+      "edge",
+      "9",
+      "delay",
+      "checkoutservice",
+      "no",
+      "-",
+      "-"
+     ],
+     [
+      "edge",
+      "10",
+      "crash",
+      "checkoutservice",
+      "yes",
+      "215.3",
+      "checkoutservice"
+     ],
+     [
+      "edge",
+      "11",
+      "crash",
+      "shippingservice",
+      "yes",
+      "52.4",
+      "shippingservice"
+     ],
+     [
+      "edge",
+      "12",
+      "delay",
+      "adservice",
+      "yes",
+      "86.1",
+      "frontend"
+     ],
+     [
+      "edge",
+      "13",
+      "delay",
+      "productcatalogservice",
+      "no",
+      "-",
+      "frontend"
+     ],
+     [
+      "edge",
+      "14",
+      "cpu",
+      "currencyservice",
+      "yes",
+      "77.5",
+      "currencyservice"
+     ],
+     [
+      "edge",
+      "15",
+      "cpu",
+      "shippingservice",
+      "no",
+      "-",
+      "currencyservice"
+     ],
+     [
+      "edge",
+      "16",
+      "cpu",
+      "emailservice",
+      "yes",
+      "74.7",
+      "emailservice"
+     ],
+     [
+      "edge",
+      "17",
+      "cpu",
+      "frontend",
+      "yes",
+      "82.8",
+      "checkoutservice"
+     ],
+     [
+      "edge",
+      "18",
+      "crash",
+      "productcatalogservice",
+      "yes",
+      "252.7",
+      "frontend"
+     ],
+     [
+      "edge",
+      "19",
+      "crash",
+      "paymentservice",
+      "yes",
+      "75.0",
+      "paymentservice"
+     ],
+     [
+      "edge",
+      "20",
+      "delay",
+      "paymentservice",
+      "yes",
+      "78.8",
+      "paymentservice"
+     ],
+     [
+      "edge",
+      "21",
+      "abort",
+      "emailservice",
+      "no",
+      "-",
+      "-"
+     ],
+     [
+      "edge",
+      "22",
+      "delay",
+      "recommendationservice",
+      "yes",
+      "55.6",
+      "recommendationservice"
+     ],
+     [
+      "edge",
+      "23",
+      "crash",
+      "cartservice",
+      "yes",
+      "59.2",
+      "cartservice"
+     ],
+     [
+      "edge",
+      "24",
+      "cpu",
+      "paymentservice",
+      "yes",
+      "63.1",
+      "paymentservice"
+     ],
+     [
+      "edge",
+      "25",
+      "abort",
+      "shippingservice",
+      "yes",
+      "137.5",
+      "checkoutservice"
+     ],
+     [
+      "edge",
+      "26",
+      "abort",
+      "currencyservice",
+      "yes",
+      "95.6",
+      "checkoutservice"
+     ],
+     [
+      "edge",
+      "27",
+      "cpu",
+      "adservice",
+      "yes",
+      "159.7",
+      "adservice"
+     ],
+     [
+      "edge",
+      "28",
+      "abort",
+      "adservice",
+      "yes",
+      "82.2",
+      "adservice"
+     ],
+     [
+      "edge",
+      "29",
+      "abort",
+      "recommendationservice",
+      "yes",
+      "70.6",
+      "recommendationservice"
+     ],
+     [
+      "edge",
+      "30",
+      "delay",
+      "emailservice",
+      "yes",
+      "89.5",
+      "emailservice"
+     ],
+     [
+      "edge",
+      "31",
+      "abort",
+      "productcatalogservice",
+      "yes",
+      "138.3",
+      "checkoutservice"
+     ],
+     [
+      "edge",
+      "32",
+      "delay",
+      "shippingservice",
+      "yes",
+      "65.9",
+      "shippingservice"
+     ],
+     [
+      "mlp (5 seeds avg)",
+      "1",
+      "abort",
+      "cartservice",
+      "no",
+      "-",
+      "-"
+     ],
+     [
+      "mlp (5 seeds avg)",
+      "2",
+      "crash",
+      "recommendationservice",
+      "yes",
+      "92.7",
+      "recommendationservice"
+     ],
+     [
+      "mlp (5 seeds avg)",
+      "3",
+      "delay",
+      "currencyservice",
+      "yes",
+      "171.9",
+      "frontend"
+     ],
+     [
+      "mlp (5 seeds avg)",
+      "4",
+      "crash",
+      "emailservice",
+      "no",
+      "-",
+      "-"
+     ],
+     [
+      "mlp (5 seeds avg)",
+      "5",
+      "crash",
+      "currencyservice",
+      "no",
+      "-",
+      "-"
+     ],
+     [
+      "mlp (5 seeds avg)",
+      "6",
+      "cpu",
+      "checkoutservice",
+      "yes",
+      "61.0",
+      "checkoutservice"
+     ],
+     [
+      "mlp (5 seeds avg)",
+      "7",
+      "cpu",
+      "productcatalogservice",
+      "no",
+      "-",
+      "checkoutservice"
+     ],
+     [
+      "mlp (5 seeds avg)",
+      "8",
+      "abort",
+      "frontend",
+      "no",
+      "-",
+      "-"
+     ],
+     [
+      "mlp (5 seeds avg)",
+      "9",
+      "delay",
+      "checkoutservice",
+      "no",
+      "-",
+      "-"
+     ],
+     [
+      "mlp (5 seeds avg)",
+      "10",
+      "crash",
+      "checkoutservice",
+      "yes",
+      "215.3",
+      "checkoutservice"
+     ],
+     [
+      "mlp (5 seeds avg)",
+      "11",
+      "crash",
+      "shippingservice",
+      "no",
+      "-",
+      "-"
+     ],
+     [
+      "mlp (5 seeds avg)",
+      "12",
+      "delay",
+      "adservice",
+      "no",
+      "-",
+      "-"
+     ],
+     [
+      "mlp (5 seeds avg)",
+      "13",
+      "delay",
+      "productcatalogservice",
+      "yes",
+      "73.8",
+      "productcatalogservice"
+     ],
+     [
+      "mlp (5 seeds avg)",
+      "14",
+      "cpu",
+      "currencyservice",
+      "no",
+      "-",
+      "-"
+     ],
+     [
+      "mlp (5 seeds avg)",
+      "15",
+      "cpu",
+      "shippingservice",
+      "no",
+      "-",
+      "-"
+     ],
+     [
+      "mlp (5 seeds avg)",
+      "16",
+      "cpu",
+      "emailservice",
+      "no",
+      "-",
+      "-"
+     ],
+     [
+      "mlp (5 seeds avg)",
+      "17",
+      "cpu",
+      "frontend",
+      "yes",
+      "82.8",
+      "frontend"
+     ],
+     [
+      "mlp (5 seeds avg)",
+      "18",
+      "crash",
+      "productcatalogservice",
+      "no",
+      "-",
+      "-"
+     ],
+     [
+      "mlp (5 seeds avg)",
+      "19",
+      "crash",
+      "paymentservice",
+      "no",
+      "-",
+      "-"
+     ],
+     [
+      "mlp (5 seeds avg)",
+      "20",
+      "delay",
+      "paymentservice",
+      "no",
+      "-",
+      "-"
+     ],
+     [
+      "mlp (5 seeds avg)",
+      "21",
+      "abort",
+      "emailservice",
+      "no",
+      "-",
+      "-"
+     ],
+     [
+      "mlp (5 seeds avg)",
+      "22",
+      "delay",
+      "recommendationservice",
+      "no",
+      "-",
+      "-"
+     ],
+     [
+      "mlp (5 seeds avg)",
+      "23",
+      "crash",
+      "cartservice",
+      "no",
+      "-",
+      "-"
+     ],
+     [
+      "mlp (5 seeds avg)",
+      "24",
+      "cpu",
+      "paymentservice",
+      "no",
+      "-",
+      "-"
+     ],
+     [
+      "mlp (5 seeds avg)",
+      "25",
+      "abort",
+      "shippingservice",
+      "no",
+      "-",
+      "-"
+     ],
+     [
+      "mlp (5 seeds avg)",
+      "26",
+      "abort",
+      "currencyservice",
+      "no",
+      "-",
+      "-"
+     ],
+     [
+      "mlp (5 seeds avg)",
+      "27",
+      "cpu",
+      "adservice",
+      "no",
+      "-",
+      "-"
+     ],
+     [
+      "mlp (5 seeds avg)",
+      "28",
+      "abort",
+      "adservice",
+      "no",
+      "-",
+      "-"
+     ],
+     [
+      "mlp (5 seeds avg)",
+      "29",
+      "abort",
+      "recommendationservice",
+      "no",
+      "-",
+      "-"
+     ],
+     [
+      "mlp (5 seeds avg)",
+      "30",
+      "delay",
+      "emailservice",
+      "no",
+      "-",
+      "-"
+     ],
+     [
+      "mlp (5 seeds avg)",
+      "31",
+      "abort",
+      "productcatalogservice",
+      "no",
+      "-",
+      "-"
+     ],
+     [
+      "mlp (5 seeds avg)",
+      "32",
+      "delay",
+      "shippingservice",
+      "no",
+      "-",
+      "-"
+     ]
+    ]
+   }
+  ]
+ },
+ "live_run3": {
+  "file": "topo/results/phase4_live_shadow_run3.md",
+  "sha256": "5b90748bef2001c6f179966287c0f8045fc7b79d8a1132ca6838c760cd172e91",
+  "tables": [
+   {
+    "heading": "Deployed shadow controller during the run (generated by topo/live_decisions.py)",
+    "header": [
+     "fault type",
+     "caught",
+     "wrong service first",
+     "median delay"
+    ],
+    "rows": [
+     [
+      "abort",
+      "7/8",
+      "1",
+      "75 s"
+     ],
+     [
+      "cpu",
+      "7/8",
+      "3",
+      "88 s"
+     ],
+     [
+      "crash",
+      "8/8",
+      "1",
+      "91 s"
+     ],
+     [
+      "delay",
+      "7/8",
+      "1",
+      "90 s"
+     ]
+    ]
+   },
+   {
+    "heading": "Deployed shadow controller during the run (generated by topo/live_decisions.py)",
+    "header": [
+     "episode",
+     "type",
+     "service",
+     "caught",
+     "after s",
+     "first alarm"
+    ],
+    "rows": [
+     [
+      "1",
+      "abort",
+      "cartservice",
+      "yes",
+      "61",
+      "cartservice"
+     ],
+     [
+      "2",
+      "crash",
+      "recommendationservice",
+      "yes",
+      "91",
+      "recommendationservice"
+     ],
+     [
+      "3",
+      "delay",
+      "currencyservice",
+      "yes",
+      "181",
+      "frontend"
+     ],
+     [
+      "4",
+      "crash",
+      "emailservice",
+      "yes",
+      "121",
+      "emailservice"
+     ],
+     [
+      "5",
+      "crash",
+      "currencyservice",
+      "yes",
+      "76",
+      "currencyservice"
+     ],
+     [
+      "6",
+      "cpu",
+      "checkoutservice",
+      "yes",
+      "76",
+      "checkoutservice"
+     ],
+     [
+      "7",
+      "cpu",
+      "productcatalogservice",
+      "yes",
+      "101",
+      "checkoutservice"
+     ],
+     [
+      "8",
+      "abort",
+      "frontend",
+      "yes",
+      "66",
+      "frontend"
+     ],
+     [
+      "9",
+      "delay",
+      "checkoutservice",
+      "no",
+      "-",
+      "-"
+     ],
+     [
+      "10",
+      "crash",
+      "checkoutservice",
+      "yes",
+      "215",
+      "checkoutservice"
+     ],
+     [
+      "11",
+      "crash",
+      "shippingservice",
+      "yes",
+      "50",
+      "shippingservice"
+     ],
+     [
+      "12",
+      "delay",
+      "adservice",
+      "yes",
+      "95",
+      "adservice"
+     ],
+     [
+      "13",
+      "delay",
+      "productcatalogservice",
+      "yes",
+      "79",
+      "productcatalogservice"
+     ],
+     [
+      "14",
+      "cpu",
+      "currencyservice",
+      "yes",
+      "94",
+      "currencyservice"
+     ],
+     [
+      "15",
+      "cpu",
+      "shippingservice",
+      "no",
+      "-",
+      "currencyservice"
+     ],
+     [
+      "16",
+      "cpu",
+      "emailservice",
+      "yes",
+      "69",
+      "emailservice"
+     ],
+     [
+      "17",
+      "cpu",
+      "frontend",
+      "yes",
+      "88",
+      "checkoutservice"
+     ],
+     [
+      "18",
+      "crash",
+      "productcatalogservice",
+      "yes",
+      "253",
+      "frontend"
+     ],
+     [
+      "19",
+      "crash",
+      "paymentservice",
+      "yes",
+      "88",
+      "paymentservice"
+     ],
+     [
+      "20",
+      "delay",
+      "paymentservice",
+      "yes",
+      "103",
+      "paymentservice"
+     ],
+     [
+      "21",
+      "abort",
+      "emailservice",
+      "no",
+      "-",
+      "-"
+     ],
+     [
+      "22",
+      "delay",
+      "recommendationservice",
+      "yes",
+      "72",
+      "recommendationservice"
+     ],
+     [
+      "23",
+      "crash",
+      "cartservice",
+      "yes",
+      "72",
+      "cartservice"
+     ],
+     [
+      "24",
+      "cpu",
+      "paymentservice",
+      "yes",
+      "72",
+      "paymentservice"
+     ],
+     [
+      "25",
+      "abort",
+      "shippingservice",
+      "yes",
+      "112",
+      "shippingservice"
+     ],
+     [
+      "26",
+      "abort",
+      "currencyservice",
+      "yes",
+      "111",
+      "checkoutservice"
+     ],
+     [
+      "27",
+      "cpu",
+      "adservice",
+      "yes",
+      "171",
+      "adservice"
+     ],
+     [
+      "28",
+      "abort",
+      "adservice",
+      "yes",
+      "90",
+      "adservice"
+     ],
+     [
+      "29",
+      "abort",
+      "recommendationservice",
+      "yes",
+      "75",
+      "recommendationservice"
+     ],
+     [
+      "30",
+      "delay",
+      "emailservice",
+      "yes",
+      "90",
+      "emailservice"
+     ],
+     [
+      "31",
+      "abort",
+      "productcatalogservice",
+      "yes",
+      "74",
+      "productcatalogservice"
+     ],
+     [
+      "32",
+      "delay",
+      "shippingservice",
+      "yes",
+      "59",
+      "shippingservice"
+     ]
+    ]
+   }
+  ]
+ },
+ "boutique_run2": {
+  "file": "topo/results/phase4_models_vs_baseline_boutique.md",
+  "sha256": "37e470996d741939541d8596bdf438cdf84f87fcfd3936411fdcac6501f77fda",
+  "tables": [
+   {
+    "heading": "boutique",
+    "header": [
+     "model",
+     "AP",
+     "RC@1",
+     "FPR@0.85"
+    ],
+    "rows": [
+     [
+      "gnn",
+      "0.334 ± 0.036",
+      "0.591 ± 0.039",
+      "0.040 ± 0.015"
+     ],
+     [
+      "gnn_degree",
+      "0.411 ± 0.073",
+      "0.719 ± 0.081",
+      "0.011 ± 0.007"
+     ],
+     [
+      "mlp",
+      "0.556 ± 0.044",
+      "0.783 ± 0.040",
+      "0.099 ± 0.013"
+     ],
+     [
+      "baseline",
+      "0.569 ± 0.000",
+      "0.714 ± 0.000",
+      "0.105 ± 0.000"
+     ],
+     [
+      "baseline_clamp",
+      "0.446 ± 0.000",
+      "0.563 ± 0.000",
+      "0.105 ± 0.000"
+     ],
+     [
+      "rule",
+      "0.303 ± 0.000",
+      "0.418 ± 0.000",
+      "0.916 ± 0.000"
+     ],
+     [
+      "p95",
+      "0.293 ± 0.000",
+      "0.295 ± 0.000",
+      "n/a"
+     ]
+    ]
+   },
+   {
+    "heading": "boutique_plus_bookinfo",
+    "header": [
+     "model",
+     "AP",
+     "RC@1",
+     "FPR@0.85"
+    ],
+    "rows": [
+     [
+      "gnn",
+      "0.363 ± 0.030",
+      "0.606 ± 0.089",
+      "0.059 ± 0.060"
+     ],
+     [
+      "gnn_degree",
+      "0.389 ± 0.064",
+      "0.699 ± 0.050",
+      "0.025 ± 0.025"
+     ],
+     [
+      "mlp",
+      "0.554 ± 0.043",
+      "0.771 ± 0.055",
+      "0.091 ± 0.018"
+     ],
+     [
+      "baseline",
+      "0.569 ± 0.000",
+      "0.714 ± 0.000",
+      "0.105 ± 0.000"
+     ],
+     [
+      "baseline_clamp",
+      "0.446 ± 0.000",
+      "0.563 ± 0.000",
+      "0.105 ± 0.000"
+     ],
+     [
+      "rule",
+      "0.303 ± 0.000",
+      "0.418 ± 0.000",
+      "0.916 ± 0.000"
+     ],
+     [
+      "p95",
+      "0.293 ± 0.000",
+      "0.295 ± 0.000",
+      "n/a"
+     ]
+    ]
+   }
+  ]
+ },
+ "persistence_run2": {
+  "file": "topo/results/phase4_persistence.md",
+  "sha256": "01c1f6a862b52080b40f03f57d9f8b0c3e7fbba0a5c26507a11d053c62fd3f90",
+  "tables": [
+   {
+    "heading": "Online Boutique (real; baseline design was iterated on it)",
+    "header": [
+     "scorer",
+     "normal hours",
+     "false alarms",
+     "per hour",
+     "faults caught",
+     "wrong service first",
+     "median detection delay"
+    ],
+    "rows": [
+     [
+      "rule",
+      "0.41",
+      "11",
+      "27.09",
+      "6/10",
+      "8",
+      "149 s"
+     ],
+     [
+      "baseline",
+      "0.41",
+      "3",
+      "7.39",
+      "10/10",
+      "0",
+      "63 s"
+     ],
+     [
+      "mlp (5 seeds avg)",
+      "0.41",
+      "3",
+      "7.39",
+      "3/10",
+      "2",
+      "64 s"
+     ]
+    ]
+   },
+   {
+    "heading": "Online Boutique (real; baseline design was iterated on it)",
+    "header": [
+     "scorer",
+     "episode",
+     "culprit",
+     "delay",
+     "caught",
+     "after s",
+     "first alarm"
+    ],
+    "rows": [
+     [
+      "rule",
+      "1",
+      "paymentservice",
+      "100 ms",
+      "no",
+      "-",
+      "checkoutservice"
+     ],
+     [
+      "rule",
+      "2",
+      "recommendationservice",
+      "50 ms",
+      "yes",
+      "134.3",
+      "frontend"
+     ],
+     [
+      "rule",
+      "3",
+      "shippingservice",
+      "200 ms",
+      "no",
+      "-",
+      "checkoutservice"
+     ],
+     [
+      "rule",
+      "4",
+      "productcatalogservice",
+      "50 ms",
+      "no",
+      "-",
+      "frontend"
+     ],
+     [
+      "rule",
+      "5",
+      "frontend",
+      "200 ms",
+      "yes",
+      "7.9",
+      "frontend"
+     ],
+     [
+      "rule",
+      "6",
+      "currencyservice",
+      "200 ms",
+      "yes",
+      "218.2",
+      "frontend"
+     ],
+     [
+      "rule",
+      "7",
+      "adservice",
+      "50 ms",
+      "yes",
+      "163.7",
+      "frontend"
+     ],
+     [
+      "rule",
+      "8",
+      "emailservice",
+      "200 ms",
+      "no",
+      "-",
+      "checkoutservice"
+     ],
+     [
+      "rule",
+      "9",
+      "cartservice",
+      "150 ms",
+      "yes",
+      "64.4",
+      "cartservice"
+     ],
+     [
+      "rule",
+      "10",
+      "checkoutservice",
+      "100 ms",
+      "yes",
+      "250.1",
+      "frontend"
+     ],
+     [
+      "baseline",
+      "1",
+      "paymentservice",
+      "100 ms",
+      "yes",
+      "160.3",
+      "paymentservice"
+     ],
+     [
+      "baseline",
+      "2",
+      "recommendationservice",
+      "50 ms",
+      "yes",
+      "58.6",
+      "recommendationservice"
+     ],
+     [
+      "baseline",
+      "3",
+      "shippingservice",
+      "200 ms",
+      "yes",
+      "61.9",
+      "shippingservice"
+     ],
+     [
+      "baseline",
+      "4",
+      "productcatalogservice",
+      "50 ms",
+      "yes",
+      "49.9",
+      "productcatalogservice"
+     ],
+     [
+      "baseline",
+      "5",
+      "frontend",
+      "200 ms",
+      "yes",
+      "68.4",
+      "frontend"
+     ],
+     [
+      "baseline",
+      "6",
+      "currencyservice",
+      "200 ms",
+      "yes",
+      "57.4",
+      "currencyservice"
+     ],
+     [
+      "baseline",
+      "7",
+      "adservice",
+      "50 ms",
+      "yes",
+      "57.8",
+      "adservice"
+     ],
+     [
+      "baseline",
+      "8",
+      "emailservice",
+      "200 ms",
+      "yes",
+      "196.9",
+      "emailservice"
+     ],
+     [
+      "baseline",
+      "9",
+      "cartservice",
+      "150 ms",
+      "yes",
+      "64.4",
+      "cartservice"
+     ],
+     [
+      "baseline",
+      "10",
+      "checkoutservice",
+      "100 ms",
+      "yes",
+      "325.6",
+      "checkoutservice"
+     ],
+     [
+      "mlp (5 seeds avg)",
+      "1",
+      "paymentservice",
+      "100 ms",
+      "no",
+      "-",
+      "frontend"
+     ],
+     [
+      "mlp (5 seeds avg)",
+      "2",
+      "recommendationservice",
+      "50 ms",
+      "no",
+      "-",
+      "-"
+     ],
+     [
+      "mlp (5 seeds avg)",
+      "3",
+      "shippingservice",
+      "200 ms",
+      "no",
+      "-",
+      "-"
+     ],
+     [
+      "mlp (5 seeds avg)",
+      "4",
+      "productcatalogservice",
+      "50 ms",
+      "no",
+      "-",
+      "-"
+     ],
+     [
+      "mlp (5 seeds avg)",
+      "5",
+      "frontend",
+      "200 ms",
+      "yes",
+      "68.4",
+      "frontend"
+     ],
+     [
+      "mlp (5 seeds avg)",
+      "6",
+      "currencyservice",
+      "200 ms",
+      "yes",
+      "57.4",
+      "currencyservice"
+     ],
+     [
+      "mlp (5 seeds avg)",
+      "7",
+      "adservice",
+      "50 ms",
+      "no",
+      "-",
+      "-"
+     ],
+     [
+      "mlp (5 seeds avg)",
+      "8",
+      "emailservice",
+      "200 ms",
+      "no",
+      "-",
+      "frontend"
+     ],
+     [
+      "mlp (5 seeds avg)",
+      "9",
+      "cartservice",
+      "150 ms",
+      "yes",
+      "64.4",
+      "cartservice"
+     ],
+     [
+      "mlp (5 seeds avg)",
+      "10",
+      "checkoutservice",
+      "100 ms",
+      "no",
+      "-",
+      "-"
+     ]
+    ]
+   },
+   {
+    "heading": "Bookinfo, REPORT_V3 noisy windows excluded",
+    "header": [
+     "scorer",
+     "normal hours",
+     "false alarms",
+     "per hour",
+     "faults caught",
+     "wrong service first",
+     "median detection delay"
+    ],
+    "rows": [
+     [
+      "rule",
+      "0.29",
+      "1",
+      "3.47",
+      "8/8",
+      "0",
+      "57 s"
+     ],
+     [
+      "baseline",
+      "0.29",
+      "0",
+      "0.0",
+      "8/8",
+      "0",
+      "57 s"
+     ],
+     [
+      "mlp (5 seeds avg)",
+      "0.29",
+      "0",
+      "0.0",
+      "0/8",
+      "0",
+      "n/a"
+     ]
+    ]
+   },
+   {
+    "heading": "Bookinfo, REPORT_V3 noisy windows excluded",
+    "header": [
+     "scorer",
+     "episode",
+     "culprit",
+     "delay",
+     "caught",
+     "after s",
+     "first alarm"
+    ],
+    "rows": [
+     [
+      "rule",
+      "A",
+      "ratings",
+      "200 ms",
+      "yes",
+      "31.4",
+      "ratings"
+     ],
+     [
+      "rule",
+      "B",
+      "details",
+      "100 ms",
+      "yes",
+      "64.1",
+      "details"
+     ],
+     [
+      "rule",
+      "1",
+      "reviews",
+      "100 ms",
+      "yes",
+      "71.7",
+      "reviews"
+     ],
+     [
+      "rule",
+      "2",
+      "details",
+      "50 ms",
+      "yes",
+      "49.9",
+      "details"
+     ],
+     [
+      "rule",
+      "3",
+      "ratings",
+      "100 ms",
+      "yes",
+      "60.3",
+      "ratings"
+     ],
+     [
+      "rule",
+      "4",
+      "reviews",
+      "200 ms",
+      "yes",
+      "53.9",
+      "reviews"
+     ],
+     [
+      "rule",
+      "5",
+      "details",
+      "200 ms",
+      "yes",
+      "61.4",
+      "details"
+     ],
+     [
+      "rule",
+      "6",
+      "ratings",
+      "50 ms",
+      "yes",
+      "53.6",
+      "ratings"
+     ],
+     [
+      "baseline",
+      "A",
+      "ratings",
+      "200 ms",
+      "yes",
+      "31.4",
+      "ratings"
+     ],
+     [
+      "baseline",
+      "B",
+      "details",
+      "100 ms",
+      "yes",
+      "64.1",
+      "details"
+     ],
+     [
+      "baseline",
+      "1",
+      "reviews",
+      "100 ms",
+      "yes",
+      "71.7",
+      "reviews"
+     ],
+     [
+      "baseline",
+      "2",
+      "details",
+      "50 ms",
+      "yes",
+      "49.9",
+      "details"
+     ],
+     [
+      "baseline",
+      "3",
+      "ratings",
+      "100 ms",
+      "yes",
+      "60.3",
+      "ratings"
+     ],
+     [
+      "baseline",
+      "4",
+      "reviews",
+      "200 ms",
+      "yes",
+      "53.9",
+      "reviews"
+     ],
+     [
+      "baseline",
+      "5",
+      "details",
+      "200 ms",
+      "yes",
+      "61.4",
+      "details"
+     ],
+     [
+      "baseline",
+      "6",
+      "ratings",
+      "50 ms",
+      "yes",
+      "53.6",
+      "ratings"
+     ],
+     [
+      "mlp (5 seeds avg)",
+      "A",
+      "ratings",
+      "200 ms",
+      "no",
+      "-",
+      "-"
+     ],
+     [
+      "mlp (5 seeds avg)",
+      "B",
+      "details",
+      "100 ms",
+      "no",
+      "-",
+      "-"
+     ],
+     [
+      "mlp (5 seeds avg)",
+      "1",
+      "reviews",
+      "100 ms",
+      "no",
+      "-",
+      "-"
+     ],
+     [
+      "mlp (5 seeds avg)",
+      "2",
+      "details",
+      "50 ms",
+      "no",
+      "-",
+      "-"
+     ],
+     [
+      "mlp (5 seeds avg)",
+      "3",
+      "ratings",
+      "100 ms",
+      "no",
+      "-",
+      "-"
+     ],
+     [
+      "mlp (5 seeds avg)",
+      "4",
+      "reviews",
+      "200 ms",
+      "no",
+      "-",
+      "-"
+     ],
+     [
+      "mlp (5 seeds avg)",
+      "5",
+      "details",
+      "200 ms",
+      "no",
+      "-",
+      "-"
+     ],
+     [
+      "mlp (5 seeds avg)",
+      "6",
+      "ratings",
+      "50 ms",
+      "no",
+      "-",
+      "-"
+     ]
+    ]
+   },
+   {
+    "heading": "Bookinfo, all holdout normals (includes window B1)",
+    "header": [
+     "scorer",
+     "normal hours",
+     "false alarms",
+     "per hour",
+     "faults caught",
+     "wrong service first",
+     "median detection delay"
+    ],
+    "rows": [
+     [
+      "rule",
+      "0.58",
+      "4",
+      "6.93",
+      "8/8",
+      "0",
+      "57 s"
+     ],
+     [
+      "baseline",
+      "0.58",
+      "2",
+      "3.47",
+      "6/8",
+      "0",
+      "57 s"
+     ],
+     [
+      "mlp (5 seeds avg)",
+      "0.58",
+      "0",
+      "0.0",
+      "0/8",
+      "0",
+      "n/a"
+     ]
+    ]
+   },
+   {
+    "heading": "Bookinfo, all holdout normals (includes window B1)",
+    "header": [
+     "scorer",
+     "episode",
+     "culprit",
+     "delay",
+     "caught",
+     "after s",
+     "first alarm"
+    ],
+    "rows": [
+     [
+      "rule",
+      "A",
+      "ratings",
+      "200 ms",
+      "yes",
+      "31.4",
+      "ratings"
+     ],
+     [
+      "rule",
+      "B",
+      "details",
+      "100 ms",
+      "yes",
+      "64.1",
+      "details"
+     ],
+     [
+      "rule",
+      "1",
+      "reviews",
+      "100 ms",
+      "yes",
+      "71.7",
+      "reviews"
+     ],
+     [
+      "rule",
+      "2",
+      "details",
+      "50 ms",
+      "yes",
+      "49.9",
+      "details"
+     ],
+     [
+      "rule",
+      "3",
+      "ratings",
+      "100 ms",
+      "yes",
+      "60.3",
+      "ratings"
+     ],
+     [
+      "rule",
+      "4",
+      "reviews",
+      "200 ms",
+      "yes",
+      "53.9",
+      "reviews"
+     ],
+     [
+      "rule",
+      "5",
+      "details",
+      "200 ms",
+      "yes",
+      "61.4",
+      "details"
+     ],
+     [
+      "rule",
+      "6",
+      "ratings",
+      "50 ms",
+      "yes",
+      "53.6",
+      "ratings"
+     ],
+     [
+      "baseline",
+      "A",
+      "ratings",
+      "200 ms",
+      "yes",
+      "31.4",
+      "ratings"
+     ],
+     [
+      "baseline",
+      "B",
+      "details",
+      "100 ms",
+      "yes",
+      "64.1",
+      "details"
+     ],
+     [
+      "baseline",
+      "1",
+      "reviews",
+      "100 ms",
+      "no",
+      "-",
+      "-"
+     ],
+     [
+      "baseline",
+      "2",
+      "details",
+      "50 ms",
+      "yes",
+      "49.9",
+      "details"
+     ],
+     [
+      "baseline",
+      "3",
+      "ratings",
+      "100 ms",
+      "yes",
+      "60.3",
+      "ratings"
+     ],
+     [
+      "baseline",
+      "4",
+      "reviews",
+      "200 ms",
+      "no",
+      "-",
+      "-"
+     ],
+     [
+      "baseline",
+      "5",
+      "details",
+      "200 ms",
+      "yes",
+      "61.4",
+      "details"
+     ],
+     [
+      "baseline",
+      "6",
+      "ratings",
+      "50 ms",
+      "yes",
+      "53.6",
+      "ratings"
+     ],
+     [
+      "mlp (5 seeds avg)",
+      "A",
+      "ratings",
+      "200 ms",
+      "no",
+      "-",
+      "-"
+     ],
+     [
+      "mlp (5 seeds avg)",
+      "B",
+      "details",
+      "100 ms",
+      "no",
+      "-",
+      "-"
+     ],
+     [
+      "mlp (5 seeds avg)",
+      "1",
+      "reviews",
+      "100 ms",
+      "no",
+      "-",
+      "-"
+     ],
+     [
+      "mlp (5 seeds avg)",
+      "2",
+      "details",
+      "50 ms",
+      "no",
+      "-",
+      "-"
+     ],
+     [
+      "mlp (5 seeds avg)",
+      "3",
+      "ratings",
+      "100 ms",
+      "no",
+      "-",
+      "-"
+     ],
+     [
+      "mlp (5 seeds avg)",
+      "4",
+      "reviews",
+      "200 ms",
+      "no",
+      "-",
+      "-"
+     ],
+     [
+      "mlp (5 seeds avg)",
+      "5",
+      "details",
+      "200 ms",
+      "no",
+      "-",
+      "-"
+     ],
+     [
+      "mlp (5 seeds avg)",
+      "6",
+      "ratings",
+      "50 ms",
+      "no",
+      "-",
+      "-"
+     ]
+    ]
+   }
+  ]
+ },
+ "persistence_edge_run2": {
+  "file": "topo/results/phase4_persistence_edge.md",
+  "sha256": "06ae8efb65e874ffe65d61b6c6659202a5b0d637e80ebb2045fccfb70fcc178e",
+  "tables": [
+   {
+    "heading": "Online Boutique (real; baseline design was iterated on it)",
+    "header": [
+     "scorer",
+     "normal hours",
+     "false alarms",
+     "per hour",
+     "faults caught",
+     "wrong service first",
+     "median detection delay"
+    ],
+    "rows": [
+     [
+      "rule",
+      "0.41",
+      "11",
+      "27.09",
+      "6/10",
+      "8",
+      "149 s"
+     ],
+     [
+      "baseline",
+      "0.41",
+      "3",
+      "7.39",
+      "10/10",
+      "0",
+      "63 s"
+     ],
+     [
+      "edge",
+      "0.41",
+      "3",
+      "7.39",
+      "10/10",
+      "1",
+      "66 s"
+     ]
+    ]
+   },
+   {
+    "heading": "Online Boutique (real; baseline design was iterated on it)",
+    "header": [
+     "scorer",
+     "episode",
+     "culprit",
+     "delay",
+     "caught",
+     "after s",
+     "first alarm"
+    ],
+    "rows": [
+     [
+      "rule",
+      "1",
+      "paymentservice",
+      "100 ms",
+      "no",
+      "-",
+      "checkoutservice"
+     ],
+     [
+      "rule",
+      "2",
+      "recommendationservice",
+      "50 ms",
+      "yes",
+      "134.3",
+      "frontend"
+     ],
+     [
+      "rule",
+      "3",
+      "shippingservice",
+      "200 ms",
+      "no",
+      "-",
+      "checkoutservice"
+     ],
+     [
+      "rule",
+      "4",
+      "productcatalogservice",
+      "50 ms",
+      "no",
+      "-",
+      "frontend"
+     ],
+     [
+      "rule",
+      "5",
+      "frontend",
+      "200 ms",
+      "yes",
+      "7.9",
+      "frontend"
+     ],
+     [
+      "rule",
+      "6",
+      "currencyservice",
+      "200 ms",
+      "yes",
+      "218.2",
+      "frontend"
+     ],
+     [
+      "rule",
+      "7",
+      "adservice",
+      "50 ms",
+      "yes",
+      "163.7",
+      "frontend"
+     ],
+     [
+      "rule",
+      "8",
+      "emailservice",
+      "200 ms",
+      "no",
+      "-",
+      "checkoutservice"
+     ],
+     [
+      "rule",
+      "9",
+      "cartservice",
+      "150 ms",
+      "yes",
+      "64.4",
+      "cartservice"
+     ],
+     [
+      "rule",
+      "10",
+      "checkoutservice",
+      "100 ms",
+      "yes",
+      "250.1",
+      "frontend"
+     ],
+     [
+      "baseline",
+      "1",
+      "paymentservice",
+      "100 ms",
+      "yes",
+      "160.3",
+      "paymentservice"
+     ],
+     [
+      "baseline",
+      "2",
+      "recommendationservice",
+      "50 ms",
+      "yes",
+      "58.6",
+      "recommendationservice"
+     ],
+     [
+      "baseline",
+      "3",
+      "shippingservice",
+      "200 ms",
+      "yes",
+      "61.9",
+      "shippingservice"
+     ],
+     [
+      "baseline",
+      "4",
+      "productcatalogservice",
+      "50 ms",
+      "yes",
+      "49.9",
+      "productcatalogservice"
+     ],
+     [
+      "baseline",
+      "5",
+      "frontend",
+      "200 ms",
+      "yes",
+      "68.4",
+      "frontend"
+     ],
+     [
+      "baseline",
+      "6",
+      "currencyservice",
+      "200 ms",
+      "yes",
+      "57.4",
+      "currencyservice"
+     ],
+     [
+      "baseline",
+      "7",
+      "adservice",
+      "50 ms",
+      "yes",
+      "57.8",
+      "adservice"
+     ],
+     [
+      "baseline",
+      "8",
+      "emailservice",
+      "200 ms",
+      "yes",
+      "196.9",
+      "emailservice"
+     ],
+     [
+      "baseline",
+      "9",
+      "cartservice",
+      "150 ms",
+      "yes",
+      "64.4",
+      "cartservice"
+     ],
+     [
+      "baseline",
+      "10",
+      "checkoutservice",
+      "100 ms",
+      "yes",
+      "325.6",
+      "checkoutservice"
+     ],
+     [
+      "edge",
+      "1",
+      "paymentservice",
+      "100 ms",
+      "yes",
+      "54.7",
+      "paymentservice"
+     ],
+     [
+      "edge",
+      "2",
+      "recommendationservice",
+      "50 ms",
+      "yes",
+      "58.6",
+      "recommendationservice"
+     ],
+     [
+      "edge",
+      "3",
+      "shippingservice",
+      "200 ms",
+      "yes",
+      "77.0",
+      "shippingservice"
+     ],
+     [
+      "edge",
+      "4",
+      "productcatalogservice",
+      "50 ms",
+      "yes",
+      "49.9",
+      "productcatalogservice"
+     ],
+     [
+      "edge",
+      "5",
+      "frontend",
+      "200 ms",
+      "yes",
+      "68.4",
+      "frontend"
+     ],
+     [
+      "edge",
+      "6",
+      "currencyservice",
+      "200 ms",
+      "yes",
+      "127.0",
+      "checkoutservice"
+     ],
+     [
+      "edge",
+      "7",
+      "adservice",
+      "50 ms",
+      "yes",
+      "57.8",
+      "adservice"
+     ],
+     [
+      "edge",
+      "8",
+      "emailservice",
+      "200 ms",
+      "yes",
+      "136.6",
+      "emailservice"
+     ],
+     [
+      "edge",
+      "9",
+      "cartservice",
+      "150 ms",
+      "yes",
+      "64.4",
+      "cartservice"
+     ],
+     [
+      "edge",
+      "10",
+      "checkoutservice",
+      "100 ms",
+      "yes",
+      "250.1",
+      "checkoutservice"
+     ]
+    ]
+   },
+   {
+    "heading": "Bookinfo, REPORT_V3 noisy windows excluded",
+    "header": [
+     "scorer",
+     "normal hours",
+     "false alarms",
+     "per hour",
+     "faults caught",
+     "wrong service first",
+     "median detection delay"
+    ],
+    "rows": [
+     [
+      "rule",
+      "0.29",
+      "1",
+      "3.47",
+      "8/8",
+      "0",
+      "57 s"
+     ],
+     [
+      "baseline",
+      "0.29",
+      "0",
+      "0.0",
+      "8/8",
+      "0",
+      "57 s"
+     ],
+     [
+      "edge",
+      "0.29",
+      "0",
+      "0.0",
+      "8/8",
+      "0",
+      "57 s"
+     ]
+    ]
+   },
+   {
+    "heading": "Bookinfo, REPORT_V3 noisy windows excluded",
+    "header": [
+     "scorer",
+     "episode",
+     "culprit",
+     "delay",
+     "caught",
+     "after s",
+     "first alarm"
+    ],
+    "rows": [
+     [
+      "rule",
+      "A",
+      "ratings",
+      "200 ms",
+      "yes",
+      "31.4",
+      "ratings"
+     ],
+     [
+      "rule",
+      "B",
+      "details",
+      "100 ms",
+      "yes",
+      "64.1",
+      "details"
+     ],
+     [
+      "rule",
+      "1",
+      "reviews",
+      "100 ms",
+      "yes",
+      "71.7",
+      "reviews"
+     ],
+     [
+      "rule",
+      "2",
+      "details",
+      "50 ms",
+      "yes",
+      "49.9",
+      "details"
+     ],
+     [
+      "rule",
+      "3",
+      "ratings",
+      "100 ms",
+      "yes",
+      "60.3",
+      "ratings"
+     ],
+     [
+      "rule",
+      "4",
+      "reviews",
+      "200 ms",
+      "yes",
+      "53.9",
+      "reviews"
+     ],
+     [
+      "rule",
+      "5",
+      "details",
+      "200 ms",
+      "yes",
+      "61.4",
+      "details"
+     ],
+     [
+      "rule",
+      "6",
+      "ratings",
+      "50 ms",
+      "yes",
+      "53.6",
+      "ratings"
+     ],
+     [
+      "baseline",
+      "A",
+      "ratings",
+      "200 ms",
+      "yes",
+      "31.4",
+      "ratings"
+     ],
+     [
+      "baseline",
+      "B",
+      "details",
+      "100 ms",
+      "yes",
+      "64.1",
+      "details"
+     ],
+     [
+      "baseline",
+      "1",
+      "reviews",
+      "100 ms",
+      "yes",
+      "71.7",
+      "reviews"
+     ],
+     [
+      "baseline",
+      "2",
+      "details",
+      "50 ms",
+      "yes",
+      "49.9",
+      "details"
+     ],
+     [
+      "baseline",
+      "3",
+      "ratings",
+      "100 ms",
+      "yes",
+      "60.3",
+      "ratings"
+     ],
+     [
+      "baseline",
+      "4",
+      "reviews",
+      "200 ms",
+      "yes",
+      "53.9",
+      "reviews"
+     ],
+     [
+      "baseline",
+      "5",
+      "details",
+      "200 ms",
+      "yes",
+      "61.4",
+      "details"
+     ],
+     [
+      "baseline",
+      "6",
+      "ratings",
+      "50 ms",
+      "yes",
+      "53.6",
+      "ratings"
+     ],
+     [
+      "edge",
+      "A",
+      "ratings",
+      "200 ms",
+      "yes",
+      "31.4",
+      "ratings"
+     ],
+     [
+      "edge",
+      "B",
+      "details",
+      "100 ms",
+      "yes",
+      "64.1",
+      "details"
+     ],
+     [
+      "edge",
+      "1",
+      "reviews",
+      "100 ms",
+      "yes",
+      "71.7",
+      "reviews"
+     ],
+     [
+      "edge",
+      "2",
+      "details",
+      "50 ms",
+      "yes",
+      "49.9",
+      "details"
+     ],
+     [
+      "edge",
+      "3",
+      "ratings",
+      "100 ms",
+      "yes",
+      "60.3",
+      "ratings"
+     ],
+     [
+      "edge",
+      "4",
+      "reviews",
+      "200 ms",
+      "yes",
+      "53.9",
+      "reviews"
+     ],
+     [
+      "edge",
+      "5",
+      "details",
+      "200 ms",
+      "yes",
+      "61.4",
+      "details"
+     ],
+     [
+      "edge",
+      "6",
+      "ratings",
+      "50 ms",
+      "yes",
+      "53.6",
+      "ratings"
+     ]
+    ]
+   },
+   {
+    "heading": "Bookinfo, all holdout normals (includes window B1)",
+    "header": [
+     "scorer",
+     "normal hours",
+     "false alarms",
+     "per hour",
+     "faults caught",
+     "wrong service first",
+     "median detection delay"
+    ],
+    "rows": [
+     [
+      "rule",
+      "0.58",
+      "4",
+      "6.93",
+      "8/8",
+      "0",
+      "57 s"
+     ],
+     [
+      "baseline",
+      "0.58",
+      "2",
+      "3.47",
+      "6/8",
+      "0",
+      "57 s"
+     ],
+     [
+      "edge",
+      "0.58",
+      "2",
+      "3.47",
+      "6/8",
+      "0",
+      "57 s"
+     ]
+    ]
+   },
+   {
+    "heading": "Bookinfo, all holdout normals (includes window B1)",
+    "header": [
+     "scorer",
+     "episode",
+     "culprit",
+     "delay",
+     "caught",
+     "after s",
+     "first alarm"
+    ],
+    "rows": [
+     [
+      "rule",
+      "A",
+      "ratings",
+      "200 ms",
+      "yes",
+      "31.4",
+      "ratings"
+     ],
+     [
+      "rule",
+      "B",
+      "details",
+      "100 ms",
+      "yes",
+      "64.1",
+      "details"
+     ],
+     [
+      "rule",
+      "1",
+      "reviews",
+      "100 ms",
+      "yes",
+      "71.7",
+      "reviews"
+     ],
+     [
+      "rule",
+      "2",
+      "details",
+      "50 ms",
+      "yes",
+      "49.9",
+      "details"
+     ],
+     [
+      "rule",
+      "3",
+      "ratings",
+      "100 ms",
+      "yes",
+      "60.3",
+      "ratings"
+     ],
+     [
+      "rule",
+      "4",
+      "reviews",
+      "200 ms",
+      "yes",
+      "53.9",
+      "reviews"
+     ],
+     [
+      "rule",
+      "5",
+      "details",
+      "200 ms",
+      "yes",
+      "61.4",
+      "details"
+     ],
+     [
+      "rule",
+      "6",
+      "ratings",
+      "50 ms",
+      "yes",
+      "53.6",
+      "ratings"
+     ],
+     [
+      "baseline",
+      "A",
+      "ratings",
+      "200 ms",
+      "yes",
+      "31.4",
+      "ratings"
+     ],
+     [
+      "baseline",
+      "B",
+      "details",
+      "100 ms",
+      "yes",
+      "64.1",
+      "details"
+     ],
+     [
+      "baseline",
+      "1",
+      "reviews",
+      "100 ms",
+      "no",
+      "-",
+      "-"
+     ],
+     [
+      "baseline",
+      "2",
+      "details",
+      "50 ms",
+      "yes",
+      "49.9",
+      "details"
+     ],
+     [
+      "baseline",
+      "3",
+      "ratings",
+      "100 ms",
+      "yes",
+      "60.3",
+      "ratings"
+     ],
+     [
+      "baseline",
+      "4",
+      "reviews",
+      "200 ms",
+      "no",
+      "-",
+      "-"
+     ],
+     [
+      "baseline",
+      "5",
+      "details",
+      "200 ms",
+      "yes",
+      "61.4",
+      "details"
+     ],
+     [
+      "baseline",
+      "6",
+      "ratings",
+      "50 ms",
+      "yes",
+      "53.6",
+      "ratings"
+     ],
+     [
+      "edge",
+      "A",
+      "ratings",
+      "200 ms",
+      "yes",
+      "31.4",
+      "ratings"
+     ],
+     [
+      "edge",
+      "B",
+      "details",
+      "100 ms",
+      "yes",
+      "64.1",
+      "details"
+     ],
+     [
+      "edge",
+      "1",
+      "reviews",
+      "100 ms",
+      "no",
+      "-",
+      "-"
+     ],
+     [
+      "edge",
+      "2",
+      "details",
+      "50 ms",
+      "yes",
+      "49.9",
+      "details"
+     ],
+     [
+      "edge",
+      "3",
+      "ratings",
+      "100 ms",
+      "yes",
+      "60.3",
+      "ratings"
+     ],
+     [
+      "edge",
+      "4",
+      "reviews",
+      "200 ms",
+      "no",
+      "-",
+      "-"
+     ],
+     [
+      "edge",
+      "5",
+      "details",
+      "200 ms",
+      "yes",
+      "61.4",
+      "details"
+     ],
+     [
+      "edge",
+      "6",
+      "ratings",
+      "50 ms",
+      "yes",
+      "53.6",
+      "ratings"
+     ]
+    ]
+   }
+  ]
+ },
+ "bookinfo_v3clean": {
+  "file": "topo/results/phase4_baseline_bookinfo_v3clean.md",
+  "sha256": "19f95cd28b3432f0737432aa398fe17dc9c48e57e5cfe17d27bff663258df83f",
+  "tables": [
+   {
+    "heading": "Learned baseline on real Bookinfo (independent check; generated by topo/check_baseline_bookinfo.py)",
+    "header": [
+     "scorer",
+     "AP",
+     "RC@1",
+     "FPR@0.85"
+    ],
+    "rows": [
+     [
+      "baseline",
+      "0.960",
+      "1.000",
+      "0.029"
+     ],
+     [
+      "baseline_clamp",
+      "0.891",
+      "0.946",
+      "0.029"
+     ],
+     [
+      "rule",
+      "0.849",
+      "0.901",
+      "0.072"
+     ],
+     [
+      "p95",
+      "0.797",
+      "0.881",
+      "n/a"
+     ]
+    ]
+   }
+  ]
+ },
+ "edge_bookinfo_v3clean": {
+  "file": "topo/results/phase4_edge_bookinfo_v3clean.md",
+  "sha256": "062b310da2cd1d0e351f1669097a8a1ce8abff01455aaf4d2dc6f08b1777ec3a",
+  "tables": [
+   {
+    "heading": "Learned baseline on real Bookinfo (independent check; generated by topo/check_baseline_bookinfo.py)",
+    "header": [
+     "scorer",
+     "AP",
+     "RC@1",
+     "FPR@0.85"
+    ],
+    "rows": [
+     [
+      "edge",
+      "0.949",
+      "1.000",
+      "0.058"
+     ],
+     [
+      "baseline",
+      "0.960",
+      "1.000",
+      "0.029"
+     ],
+     [
+      "baseline_clamp",
+      "0.891",
+      "0.946",
+      "0.029"
+     ],
+     [
+      "rule",
+      "0.849",
+      "0.901",
+      "0.072"
+     ],
+     [
+      "p95",
+      "0.797",
+      "0.881",
+      "n/a"
+     ]
+    ]
+   }
+  ]
+ }
+}

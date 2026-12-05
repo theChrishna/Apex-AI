@@ -37,11 +37,59 @@ export function scorerInUse(s: State | null) {
 /** Decisions the controller took: the events the Incidents stat card counts. */
 export const isDecision = (e: AuditEvent) => e.event === "REROUTE" || e.event === "ACTION_BLOCKED";
 
-export const ACTION: Record<string, string> = { SCORED: "FALLBACK SCORING" };
+export const ACTION: Record<string, string> = {
+  SCORED: "FALLBACK SCORING",
+  PROBE_ABORTED: "PROBE ABORTED",
+  SHADOW_DRIFT: "SHADOW DRIFT",
+  PLAYBOOK_DISCOVERED: "AUTO-DISCOVERED",
+};
+export const EVENT_TONE: Record<string, string> = {
+  REROUTE: "crit",
+  SCALE_OUT: "warn",
+  SCALE_RELEASE: "ok",
+  ACTION_BLOCKED: "warn",
+  SUPPRESSED_VICTIM: "accent",
+  PROBE_START: "warn",
+  PROBE_FAILED: "crit",
+  PROBE_ABORTED: "crit",
+  RELEASE: "ok",
+  SHADOW_DRIFT: "warn",
+  PLAYBOOK_DISCOVERED: "accent",
+  SNAPSHOT_REJECTED: "crit",
+  SCORED: "warn",
+};
 const OUTCOME: Record<string, [string, string]> = {
-  REROUTE: ["Rerouted", "crit"], ACTION_BLOCKED: ["Blocked", "warn"], SUPPRESSED_VICTIM: ["Suppressed", "accent"], PROBE_START: ["Probing", "warn"],
-  PROBE_FAILED: ["Probe failed", "crit"], RELEASE: ["Released", "ok"], SNAPSHOT_REJECTED: ["Rejected", "crit"],
+  REROUTE: ["Rerouted", "crit"], SCALE_OUT: ["Scaled out", "warn"], SCALE_RELEASE: ["Scale restored", "ok"],
+  ACTION_BLOCKED: ["Blocked", "warn"], SUPPRESSED_VICTIM: ["Suppressed", "accent"], PROBE_START: ["Probing", "warn"],
+  PROBE_FAILED: ["Probe failed", "crit"], PROBE_ABORTED: ["Aborted", "crit"], RELEASE: ["Released", "ok"],
+  SHADOW_DRIFT: ["Drift", "warn"], PLAYBOOK_DISCOVERED: ["Discovered", "accent"], SNAPSHOT_REJECTED: ["Rejected", "crit"],
 };
 export const outcome = (e: AuditEvent): [string, string] => OUTCOME[e.event] ?? [e.event, ""];
 
 export const scorerLabel = (e: AuditEvent) => (e.stream === "gnn" ? (e.scorer_source === "fallback" ? "rule fallback" : "GNN") : "rule");
+
+/** One-line description of an audit event: who, risk, reason, weights. */
+export function describe(e: AuditEvent): string {
+  const bits: string[] = [];
+  if (e.event === "SHADOW_DRIFT") {
+    if (e.shadow) bits.push(`shadow=${e.shadow}`);
+    if (e.primary_top && e.shadow_top) bits.push(`${e.primary_top} vs ${e.shadow_top}`);
+    if (e.risk_diff !== undefined) bits.push(`Δrisk ${e.risk_diff}`);
+    if (e.reason) bits.push(e.reason);
+    return bits.join(" · ");
+  }
+  if (e.event === "PLAYBOOK_DISCOVERED") {
+    if (e.added !== undefined) bits.push(`+${e.added} route(s)`);
+    return bits.join(" · ");
+  }
+  const who = e.event === "SUPPRESSED_VICTIM" ? `${e.node} (victim of ${e.culprit})` : e.culprit ?? e.node;
+  if (who) bits.push(who);
+  if (e.risk !== undefined) bits.push(`risk ${e.risk}`);
+  if (e.reason) bits.push(e.reason);
+  if (e.why) bits.push(e.why);
+  if (e.weights) bits.push(`${e.virtual_service} ${Object.entries(e.weights).sort().map(([k, v]) => `${k} ${v}`).join(" / ")}`);
+  if (e.replicas !== undefined) bits.push(`replicas ${e.replicas}`);
+  if (e.est_cost_per_hr !== undefined) bits.push(`~$${e.est_cost_per_hr}/hr`);
+  if (e.event === "SNAPSHOT_REJECTED" && e.age_s) bits.push(`age ${e.age_s} s`);
+  return bits.join(" · ");
+}

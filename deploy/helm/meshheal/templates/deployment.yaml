@@ -9,9 +9,15 @@ metadata:
   labels:
     {{- include "meshheal.labels" . | nindent 4 }}
 spec:
+  {{- if .Values.leaderElection.enabled }}
+  replicas: {{ max 1 (int .Values.leaderElection.replicas) }}
+  strategy:
+    type: RollingUpdate
+  {{- else }}
   replicas: 1                       # one controller: there is no leader election
   strategy:
     type: Recreate                  # never two controllers at once, not even during an upgrade
+  {{- end }}
   selector:
     matchLabels:
       app.kubernetes.io/name: meshheal
@@ -51,6 +57,12 @@ spec:
             {{- if eq $mode "act" }}
             - --act
             {{- end }}
+            {{- if .Values.leaderElection.enabled }}
+            - --leader-elect
+            - --leader-lease-name={{ include "meshheal.fullname" . }}-leader
+            - --leader-lease-namespace={{ .Release.Namespace }}
+            - --leader-lease-duration={{ .Values.leaderElection.leaseDurationSeconds }}
+            {{- end }}
           ports:
             - name: metrics
               containerPort: {{ $port }}
@@ -82,6 +94,7 @@ spec:
             - --prometheus-url={{ .Values.prometheusUrl }}
             - --out=/data/live_snapshots.jsonl
             - --interval={{ .Values.intervalSeconds }}
+            - --window={{ default "1m" .Values.prometheusWindow }}
           resources:
             {{- toYaml .Values.resources | nindent 12 }}
           securityContext: *container-security

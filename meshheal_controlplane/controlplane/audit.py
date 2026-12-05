@@ -5,8 +5,9 @@ import os
 
 
 class AuditLog:
-    def __init__(self, path=None, max_bytes=50 * 1024 * 1024, echo=False):
+    def __init__(self, path=None, max_bytes=50 * 1024 * 1024, echo=False, on_event=None):
         self.path, self.events, self.max_bytes, self.echo = path, [], max_bytes, echo   # echo: also print each event (container logs)
+        self.on_event = on_event
         self.counts = collections.Counter()          # event name -> how many (exposed on /metrics)
 
     def write(self, ts, event, **fields):
@@ -23,4 +24,9 @@ class AuditLog:
                 pass                                                  # no file yet
             with open(self.path, "a", encoding="utf-8") as f:
                 f.write(json.dumps(rec) + "\n")
+        if self.on_event is not None:
+            try:
+                self.on_event(rec)
+            except Exception:
+                pass
         return rec

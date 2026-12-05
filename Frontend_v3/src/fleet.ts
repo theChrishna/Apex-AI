@@ -28,6 +28,10 @@ export function useFleet<T>(path: string | null, token: string, everyMs: number)
     if (!path || !token) return;
     try {
       const r = await fetch(path, { cache: "no-store", headers: { Authorization: `Bearer ${token}` } });
+      const ct = r.headers.get("content-type") ?? "";
+      if (r.ok && !ct.includes("application/json")) {
+        throw Object.assign(new Error("Fleet API is not connected on this host (requires a running meshheal-fleet server)"), { status: 404 });
+      }
       const j = await r.json().catch(() => ({}));
       if (!r.ok) throw Object.assign(new Error(j.error ?? `HTTP ${r.status}`), { status: r.status });
       if (alive.current) { setData(j as T); setError(null); }

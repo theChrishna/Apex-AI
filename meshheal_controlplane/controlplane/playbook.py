@@ -24,9 +24,20 @@ class Reroute:
     confirmed: bool = True       # False = generated draft nobody has checked; the controller refuses it
 
 
+@dataclass(frozen=True)
+class ScaleOut:
+    culprit: str                 # single-version service whose degradation triggers horizontal scale-out
+    deployment: str              # Kubernetes Deployment to scale
+    scale_to: int                # target replica count when degraded
+    normal_replicas: int         # baseline replica count restored after recovery
+    reason: str
+    confirmed: bool = True
+
+
 class Playbook:
-    def __init__(self, reroutes=(), depends=None):
+    def __init__(self, reroutes=(), depends=None, scale_outs=()):
         self.reroutes = {r.culprit: r for r in reroutes}
+        self.scale_outs = {s.culprit: s for s in scale_outs}
         self.depends = depends or {}      # (service, subset) -> tuple of services it calls
 
     # ---- loading -------------------------------------------------------------------------------
@@ -64,7 +75,27 @@ class Playbook:
                 raise PlaybookError(f"depends.{svc} must map subset -> list of services")
             for subset, calls in by_subset.items():
                 depends[(str(svc), str(subset))] = tuple(str(c) for c in (calls or []))
-        return cls(reroutes, depends)
+        scale_outs = []
+        for i, item in enumerate(data.get("scale_outs") or []):
+            where = f"scale_outs[{i}]"
+            try:
+                scale_to = item["scale_to"]
+                normal = item["normal_replicas"]
+                if any(isinstance(x, bool) or not isinstance(x, int) for x in (scale_to, normal)):
+                    raise PlaybookError(f"{where}: scale_to and normal_replicas must be integers")
+                if normal < 1 or scale_to <= normal:
+                    raise PlaybookError(f"{where}: require 1 <= normal_replicas < scale_to")
+                scale_outs.append(ScaleOut(
+                    culprit=str(item["culprit"]), deployment=str(item["deployment"]),
+                    scale_to=scale_to, normal_replicas=normal,
+                    reason=str(item.get("reason", "")), confirmed=bool(item.get("confirmed", False))))
+            except KeyError as e:
+                raise PlaybookError(f"{where}: missing field {e}")
+        sc_culprits = [s.culprit for s in scale_outs]
+        sc_dupes = {c for c in sc_culprits if sc_culprits.count(c) > 1}
+        if sc_dupes:
+            raise PlaybookError(f"more than one scale_out for culprit(s): {', '.join(sorted(sc_dupes))}")
+        return cls(reroutes, depends, scale_outs)
 
     @classmethod
     def from_file(cls, path=DEFAULT_PATH):
@@ -78,6 +109,11 @@ class Playbook:
             out["reroutes"].append({
                 "culprit": r.culprit, "virtual_service": r.virtual_service, "target_subset": r.target_subset,
                 "normal_weights": dict(r.normal_weights), "reason": r.reason, "confirmed": r.confirmed})
+        if self.scale_outs:
+            out["scale_outs"] = [{
+                "culprit": s.culprit, "deployment": s.deployment, "scale_to": s.scale_to,
+                "normal_replicas": s.normal_replicas, "reason": s.reason, "confirmed": s.confirmed}
+                for s in self.scale_outs.values()]
         for (svc, subset), calls in self.depends.items():
             out["depends"].setdefault(svc, {})[subset] = list(calls)
         return out

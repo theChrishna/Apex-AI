@@ -14,13 +14,28 @@ mode: shadow
 targetNamespace: ""
 
 prometheusUrl: http://prometheus.istio-system.svc:9090
+prometheusWindow: "1m"
 intervalSeconds: 15
+
+# High-availability leader election (Kubernetes Lease). When enabled, replicas may be > 1.
+leaderElection:
+  enabled: false
+  replicas: 1
+  leaseDurationSeconds: 45
+
+# Allow horizontal Deployment scale-out actions defined in playbook.scale_outs (adds apps/deployments update RBAC in act mode).
+allowScaleOut: false
 
 # Extra controller settings (see meshheal_controlplane/meshheal.example.yaml), e.g.
 #   act_threshold: 0.85
 #   max_actions_per_hour: 6
 #   max_reroute_s: 3600
 #   control_configmap: meshheal-control
+#   max_concurrent_actions: 2
+#   early_probe_abort: true
+#   auto_discover_playbook: true
+#   webhook_url: https://hooks.slack.com/services/...
+#   shadow_scorer: rule
 settings: {}
 
 # The playbook. Draft one with: python -m controlplane.playbook_gen --namespace <ns> --out playbook.yaml

@@ -13,8 +13,10 @@ def _label(v):
 
 
 class Health:
-    def __init__(self, ctrl, interval_s, clock=time.time, grace_s=60.0):
+    def __init__(self, ctrl, interval_s, clock=time.time, grace_s=60.0, is_leader_fn=None, notifier=None):
         self.ctrl, self.interval_s, self.clock, self.grace_s = ctrl, interval_s, clock, grace_s
+        self.is_leader_fn = is_leader_fn or (lambda: True)
+        self.notifier = notifier
         self.started = clock()
         self.loops = 0
         self.loop_errors = 0
@@ -47,11 +49,38 @@ class Health:
             "# TYPE meshheal_paused gauge", f"meshheal_paused {int(st['paused'])}",
             "# HELP meshheal_shadow_mode 1 when the controller only reads and never writes.",
             "# TYPE meshheal_shadow_mode gauge", f"meshheal_shadow_mode {int(st['dry_run'])}",
+            "# HELP meshheal_is_leader 1 when this replica holds the leader lease (always 1 without leader election).",
+            "# TYPE meshheal_is_leader gauge", f"meshheal_is_leader {int(bool(self.is_leader_fn()))}",
+            "# HELP meshheal_active_scale_outs Deployments currently scaled out by the controller.",
+            "# TYPE meshheal_active_scale_outs gauge", f"meshheal_active_scale_outs {st.get('active_scale_outs', 0)}",
             "# HELP meshheal_events_total Audit-log events by type.",
             "# TYPE meshheal_events_total counter",
         ]
         for event, n in sorted(self.ctrl.audit.counts.items()):
             lines.append(f'meshheal_events_total{{event="{_label(event)}"}} {n}')
+        if "shadow" in st:
+            sh = st["shadow"]
+            lines += [
+                "# HELP meshheal_shadow_comparisons_total Snapshots scored by the shadow scorer.",
+                "# TYPE meshheal_shadow_comparisons_total counter",
+                f"meshheal_shadow_comparisons_total {sh['comparisons']}",
+                "# HELP meshheal_shadow_agreement_ratio Fraction of steps where shadow top node matched primary.",
+                "# TYPE meshheal_shadow_agreement_ratio gauge",
+                f"meshheal_shadow_agreement_ratio {sh['agreement_ratio']:.4f}",
+                "# HELP meshheal_shadow_drift_total Steps with notable primary vs shadow disagreement.",
+                "# TYPE meshheal_shadow_drift_total counter",
+                f"meshheal_shadow_drift_total {sh['drift_events']}",
+            ]
+        if self.notifier is not None:
+            ns = self.notifier.stats()
+            lines += [
+                "# HELP meshheal_webhook_sent_total Incident webhook notifications delivered.",
+                "# TYPE meshheal_webhook_sent_total counter",
+                f"meshheal_webhook_sent_total {ns['sent']}",
+                "# HELP meshheal_webhook_failed_total Incident webhook deliveries that failed.",
+                "# TYPE meshheal_webhook_failed_total counter",
+                f"meshheal_webhook_failed_total {ns['failed']}",
+            ]
         return "\n".join(lines) + "\n"
 
 

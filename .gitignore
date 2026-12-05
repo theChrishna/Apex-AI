@@ -60,3 +60,7 @@ topo/canary_playbook.yaml
 topo/empty_playbook.yaml
 topo/run4.log
 topo/collector_run4.log
+
+.vercel/
+
+.vercel
