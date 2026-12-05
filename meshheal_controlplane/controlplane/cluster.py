@@ -14,11 +14,17 @@ class FakeClient:
         self.ready = ready or {}          # (service, subset) -> bool; default True
         self.weights = {}                 # virtual_service -> {subset: weight}
         self.states = {}                  # virtual_service -> recorded reroute state (what the annotation holds)
+        self.replicas = {}                # deployment -> replica count
+        self.scale_states = {}            # deployment -> recorded scale-out state
         self.paused = False
         self.calls = []
+        self.scale_calls = []
 
     def subset_ready(self, service, subset):
         return self.ready.get((service, subset), True)
+
+    def deployment_ready(self, deployment):
+        return self.ready.get(("deployment", deployment), True)
 
     def set_weights(self, virtual_service, weights, state=KEEP):
         self.weights[virtual_service] = dict(weights)
@@ -28,8 +34,19 @@ class FakeClient:
             self.states[virtual_service] = copy.deepcopy(state)
         self.calls.append((virtual_service, dict(weights)))
 
+    def scale_deployment(self, deployment, replicas, state=KEEP):
+        self.replicas[deployment] = int(replicas)
+        if state is None:
+            self.scale_states.pop(deployment, None)
+        elif state is not KEEP:
+            self.scale_states[deployment] = copy.deepcopy(state)
+        self.scale_calls.append((deployment, int(replicas)))
+
     def list_states(self):
         return copy.deepcopy(self.states)
+
+    def list_scale_states(self):
+        return copy.deepcopy(self.scale_states)
 
     def is_paused(self):
         return self.paused
@@ -132,10 +149,12 @@ def catch_all_weights(vs):
 class KubeClient:
     GROUP, VERSION = "networking.istio.io", "v1"
     state_annotation = "meshheal.io/state"          # class defaults: tests build the client without __init__
+    scale_state_annotation = "meshheal.io/scale-state"
     control_configmap = "meshheal-control"
 
     def __init__(self, namespace, app_label="app", version_label="version",
-                 state_annotation="meshheal.io/state", control_configmap="meshheal-control"):
+                 state_annotation="meshheal.io/state", control_configmap="meshheal-control",
+                 scale_state_annotation="meshheal.io/scale-state"):
         from kubernetes import client, config   # lazy: not needed for tests/replay
         try:
             config.load_kube_config()
@@ -144,7 +163,9 @@ class KubeClient:
         self.ns = namespace
         self.app_label, self.version_label = app_label, version_label
         self.state_annotation, self.control_configmap = state_annotation, control_configmap
+        self.scale_state_annotation = scale_state_annotation
         self.core = client.CoreV1Api()
+        self.apps = client.AppsV1Api()
         self.custom = client.CustomObjectsApi()
 
     # ---- reads --------------------------------------------------------------------------------
@@ -214,18 +235,68 @@ class KubeClient:
         except ApiException as e:
             raise ClusterError(f"VirtualService {virtual_service}: HTTP {e.status} {e.reason}") from e
 
+    def deployment_ready(self, deployment):
+        from kubernetes.client.rest import ApiException
+        try:
+            dep = self.apps.read_namespaced_deployment(deployment, self.ns)
+            return (dep.status.ready_replicas or 0) >= 1
+        except ApiException:
+            return False
+
+    def list_scale_states(self):
+        from kubernetes.client.rest import ApiException
+        try:
+            deps = self.apps.list_namespaced_deployment(self.ns).items
+        except ApiException:
+            return {}
+        out = {}
+        for d in deps:
+            raw = ((d.metadata.annotations or {}).get(self.scale_state_annotation))
+            if raw is None:
+                continue
+            try:
+                st = json.loads(raw)
+                out[d.metadata.name] = st if isinstance(st, dict) else {"_error": "not an object"}
+            except (TypeError, ValueError):
+                out[d.metadata.name] = {"_error": "unparseable"}
+        return out
+
+    def scale_deployment(self, deployment, replicas, state=KEEP):
+        from kubernetes.client.rest import ApiException
+        try:
+            dep = self.apps.read_namespaced_deployment(deployment, self.ns)
+            dep.spec.replicas = int(replicas)
+            if state is not KEEP:
+                ann = dict(dep.metadata.annotations or {})
+                if state is None:
+                    ann.pop(self.scale_state_annotation, None)
+                else:
+                    ann[self.scale_state_annotation] = json.dumps(state, sort_keys=True)
+                dep.metadata.annotations = ann or None
+            self.apps.replace_namespaced_deployment(deployment, self.ns, dep)
+        except ApiException as e:
+            raise ClusterError(f"Deployment {deployment}: HTTP {e.status} {e.reason}") from e
+
 
 class DryRunClient:
     """Reads are real, writes are only logged. The controller behaves as if the write succeeded."""
 
     def __init__(self, inner, log=print):
-        self.inner, self.log, self.calls = inner, log, []
+        self.inner, self.log, self.calls, self.scale_calls = inner, log, [], []
 
     def subset_ready(self, service, subset):
         return self.inner.subset_ready(service, subset)
 
+    def deployment_ready(self, deployment):
+        fn = getattr(self.inner, "deployment_ready", None)
+        return fn(deployment) if fn else True
+
     def list_states(self):
         fn = getattr(self.inner, "list_states", None)
+        return fn() if fn else {}
+
+    def list_scale_states(self):
+        fn = getattr(self.inner, "list_scale_states", None)
         return fn() if fn else {}
 
     def is_paused(self):
@@ -238,3 +309,7 @@ class DryRunClient:
             apply_weights(getter(virtual_service), virtual_service, weights)
         self.calls.append((virtual_service, dict(weights)))
         self.log(f"[dry-run] would set {virtual_service} weights {weights}")
+
+    def scale_deployment(self, deployment, replicas, state=KEEP):
+        self.scale_calls.append((deployment, int(replicas)))
+        self.log(f"[dry-run] would scale Deployment {deployment} to {replicas} replicas")

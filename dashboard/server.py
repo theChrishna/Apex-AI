@@ -32,14 +32,16 @@ sys.path.insert(0, str(ROOT / "meshheal_controlplane"))
 from controlplane.scorer import BaselineScorer, EdgeScorer, RuleScorer, as_result  # noqa: E402
 from controlplane.snapshot import BadSnapshot, node_stats, parse_snapshot  # noqa: E402
 
-from .store import Store, _ts  # noqa: E402
+from .store import Store, _ts, open_store  # noqa: E402
 from .tokens import CLUSTER_RE, Tokens  # noqa: E402
 
 MAX_BODY = 2 * 1024 * 1024
 MAX_ITEMS = 500
 STALE_S = 60.0
-DECISIONS = ("REROUTE", "PROBE_START", "PROBE_FAILED", "RELEASE", "ACTION_BLOCKED", "ACTION_FAILED", "SUPPRESSED_VICTIM",
-             "RECONCILED", "RECONCILE_ORPHAN", "RECONCILE_FAILED", "SNAPSHOT_REJECTED", "LOOP_ERROR", "PAUSE_CHECK_FAILED")
+PRUNE_EVERY_S = 3600.0
+DECISIONS = ("REROUTE", "PROBE_START", "PROBE_FAILED", "RELEASE", "SCALE_OUT", "SCALE_RELEASE",
+             "ACTION_BLOCKED", "ACTION_FAILED", "SUPPRESSED_VICTIM", "RECONCILED", "RECONCILED_SCALE",
+             "RECONCILE_ORPHAN", "RECONCILE_FAILED", "SNAPSHOT_REJECTED", "LOOP_ERROR", "PAUSE_CHECK_FAILED")
 PATH_RE = re.compile(r"^/api/v1/(clusters|ingest)/([^/]+)/(state|events|snapshots)$")
 
 
@@ -70,6 +72,9 @@ class Fleet:
     def __init__(self, store, tokens, baselines=None, clock=None):
         self.store, self.tokens = store, tokens
         self.clock = clock or (lambda: datetime.now(timezone.utc))
+        self._prune_lock = threading.Lock()
+        self._last_prune = None
+        self.stats = {"snapshots_accepted": 0, "events_accepted": 0, "rejected": 0}
         self.scorers = {}
         for cluster, path in (baselines or {}).items():
             try:
@@ -112,7 +117,40 @@ class Fleet:
                 bad += 1
         now = self.clock()
         added = self.store.add_snapshots(cluster, good, now) if kind == "snapshots" else self.store.add_events(cluster, good, now)
+        self.stats[f"{kind}_accepted"] += len(good)
+        self.stats["rejected"] += bad
+        self._maybe_prune(now)
         return {"accepted": len(good), "new": added, "rejected": bad}
+
+    def _maybe_prune(self, now):
+        with self._prune_lock:
+            if self._last_prune and (now - self._last_prune).total_seconds() < PRUNE_EVERY_S:
+                return
+            self._last_prune = now
+        self.store.prune(now)
+
+    def ready(self):
+        try:
+            return bool(self.store.ping())
+        except Exception:
+            return False
+
+    def metrics_text(self):
+        clusters = self.store.clusters()
+        lines = [
+            "# HELP meshheal_fleet_clusters Clusters currently registered in the fleet store.",
+            "# TYPE meshheal_fleet_clusters gauge", f"meshheal_fleet_clusters {len(clusters)}",
+            "# HELP meshheal_fleet_snapshots_ingested_total Valid snapshots accepted by the Fleet API.",
+            "# TYPE meshheal_fleet_snapshots_ingested_total counter",
+            f"meshheal_fleet_snapshots_ingested_total {self.stats['snapshots_accepted']}",
+            "# HELP meshheal_fleet_events_ingested_total Valid events accepted by the Fleet API.",
+            "# TYPE meshheal_fleet_events_ingested_total counter",
+            f"meshheal_fleet_events_ingested_total {self.stats['events_accepted']}",
+            "# HELP meshheal_fleet_rejected_total Invalid items rejected at ingest.",
+            "# TYPE meshheal_fleet_rejected_total counter",
+            f"meshheal_fleet_rejected_total {self.stats['rejected']}",
+        ]
+        return "\n".join(lines) + "\n"
 
     # ---- reads -----------------------------------------------------------------------------------
     def clusters(self):
@@ -205,6 +243,9 @@ def make_handler(fleet, static_dir=None):
             q = parse_qs(u.query)
             if u.path == "/api/v1/health" and method == "GET":
                 return 200, {"ok": True}
+            if u.path == "/api/v1/ready" and method == "GET":
+                ok = fleet.ready()
+                return (200 if ok else 503), {"ready": ok}
             if u.path == "/api/v1/clusters" and method == "GET":
                 fleet.require_read(self._token())
                 return 200, fleet.clusters()
@@ -246,6 +287,15 @@ def make_handler(fleet, static_dir=None):
             self._handle("POST")
 
         def do_GET(self):
+            u = urlparse(self.path)
+            if u.path == "/api/v1/metrics":
+                body = fleet.metrics_text().encode("utf-8")
+                self.send_response(200)
+                self.send_header("Content-Type", "text/plain; version=0.0.4; charset=utf-8")
+                self.send_header("Content-Length", str(len(body)))
+                self.end_headers()
+                self.wfile.write(body)
+                return
             if not self.path.startswith("/api/") and static:
                 return self._static()
             self._handle("GET")
@@ -276,7 +326,7 @@ def serve(fleet, port, host="127.0.0.1", static_dir=None):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--db", default="fleet.db")
+    ap.add_argument("--db", default="fleet.db", help="SQLite path or postgresql:// DSN")
     ap.add_argument("--tokens", default="tokens.json")
     ap.add_argument("--port", type=int, default=8780)
     ap.add_argument("--host", default="127.0.0.1", help="bind address; put TLS in front before exposing it beyond localhost")
@@ -292,7 +342,7 @@ def main(argv=None):
         if not CLUSTER_RE.match(c) or not p:
             ap.error(f"--baseline expects CLUSTER=FILE, got {item!r}")
         baselines[c] = p
-    store = Store(a.db, a.retention_days)
+    store = open_store(a.db, a.retention_days)
     store.prune()
     fleet = Fleet(store, Tokens.load(a.tokens), baselines)
     srv = ThreadingHTTPServer((a.host, a.port), make_handler(fleet, a.static))

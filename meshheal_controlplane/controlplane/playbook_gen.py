@@ -95,7 +95,7 @@ def generate(subsets, weights_now, calls, rates, version_label="version"):
     return Playbook(proposals.values(), depends), notes
 
 
-def read_cluster(kube, prom_url, namespace, window):
+def read_cluster(kube, prom_url, namespace, window, query_fn=None):
     """The read-only inputs for generate()."""
     subsets = kube.all_subsets()
     weights = {}
@@ -103,10 +103,42 @@ def read_cluster(kube, prom_url, namespace, window):
         w = catch_all_weights(vs)
         for host in vs.get("spec", {}).get("hosts", []) or []:
             weights.setdefault(host.split(".")[0], w)
-    query = prom_query_fn(prom_url)
+    query = query_fn or prom_query_fn(prom_url)
     calls = discover_version_calls(query, namespace, window)
     rates = discover_version_rates(query, namespace, window)
     return subsets, {s: weights.get(s) for s in subsets if s in weights}, calls, rates
+
+
+def merge_playbooks(base, discovered, auto_confirm=False):
+    """Merge discovered reroutes and dependencies onto `base` without altering existing rules."""
+    if base is None:
+        reroutes = [Reroute(r.culprit, r.virtual_service, r.target_subset, r.normal_weights, r.reason,
+                            confirmed=(r.confirmed or auto_confirm)) for r in discovered.reroutes.values()]
+        return Playbook(reroutes, dict(discovered.depends), discovered.scale_outs.values()), len(reroutes)
+
+    reroutes = dict(base.reroutes)
+    added = 0
+    for culprit, r in discovered.reroutes.items():
+        if culprit in reroutes:
+            continue
+        reroutes[culprit] = Reroute(
+            culprit=r.culprit, virtual_service=r.virtual_service, target_subset=r.target_subset,
+            normal_weights=r.normal_weights, reason=r.reason, confirmed=(r.confirmed or auto_confirm),
+        )
+        added += 1
+    depends = dict(base.depends)
+    for key, callees in discovered.depends.items():
+        depends.setdefault(key, callees)
+    return Playbook(reroutes.values(), depends, base.scale_outs.values()), added
+
+
+def auto_discover_playbook(kube, prom_url, namespace, window="10m", version_label="version",
+                           base_playbook=None, auto_confirm=False, query_fn=None):
+    """Discover subsets/routes from cluster + Prometheus and merge into `base_playbook`."""
+    discovered, notes = generate(*read_cluster(kube, prom_url, namespace, window, query_fn=query_fn),
+                                 version_label=version_label)
+    merged, added = merge_playbooks(base_playbook, discovered, auto_confirm=auto_confirm)
+    return merged, added, notes
 
 
 def to_yaml(pb):

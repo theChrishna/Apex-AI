@@ -13,6 +13,9 @@ tokensSecret: ""
 baselines: {}
 
 retentionDays: 14
+# Set postgresDsn (e.g. postgresql://user:pass@host:5432/meshheal) to run multiple stateless replicas.
+postgresDsn: ""
+replicas: 1
 storage:
   size: 1Gi
   storageClass: ""        # empty = the cluster default (k3d: local-path)

@@ -13,6 +13,7 @@ data:
   {{- end }}
 ---
 {{- end }}
+{{- if not .Values.postgresDsn }}
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
@@ -27,6 +28,7 @@ spec:
     requests:
       storage: {{ .Values.storage.size }}
 ---
+{{- end }}
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -34,8 +36,13 @@ metadata:
   namespace: {{ .Release.Namespace }}
   labels: {app.kubernetes.io/name: meshheal-fleet, app.kubernetes.io/instance: {{ .Release.Name }}}
 spec:
+  {{- if .Values.postgresDsn }}
+  replicas: {{ max 1 (int .Values.replicas) }}
+  strategy: {type: RollingUpdate}
+  {{- else }}
   replicas: 1                 # one writer to the SQLite file
   strategy: {type: Recreate}
+  {{- end }}
   selector:
     matchLabels: {app.kubernetes.io/name: meshheal-fleet, app.kubernetes.io/instance: {{ .Release.Name }}}
   template:
@@ -51,7 +58,7 @@ spec:
           image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
           imagePullPolicy: {{ .Values.image.pullPolicy }}
           args:
-            - --db=/data/fleet.db
+            - --db={{ default "/data/fleet.db" .Values.postgresDsn }}
             - --tokens=/etc/meshheal-fleet/tokens.json
             - --port=8780
             - --retention-days={{ .Values.retentionDays }}
@@ -59,20 +66,24 @@ spec:
             - --baseline={{ $cluster }}=/etc/meshheal-fleet/baselines/{{ $cluster }}.yaml
             {{- end }}
           ports: [{name: http, containerPort: 8780}]
-          readinessProbe: {httpGet: {path: /api/v1/health, port: http}, periodSeconds: 10}
+          readinessProbe: {httpGet: {path: /api/v1/ready, port: http}, periodSeconds: 10}
           livenessProbe: {httpGet: {path: /api/v1/health, port: http}, periodSeconds: 30, initialDelaySeconds: 10}
           resources: {{- toYaml .Values.resources | nindent 12 }}
           securityContext: {allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: {drop: ["ALL"]}}
           volumeMounts:
+            {{- if not .Values.postgresDsn }}
             - {name: data, mountPath: /data}
+            {{- end }}
             - {name: tokens, mountPath: /etc/meshheal-fleet, readOnly: true}
             {{- if .Values.baselines }}
             - {name: baselines, mountPath: /etc/meshheal-fleet/baselines, readOnly: true}
             {{- end }}
             - {name: tmp, mountPath: /tmp}
       volumes:
+        {{- if not .Values.postgresDsn }}
         - name: data
           persistentVolumeClaim: {claimName: {{ $name }}-data}
+        {{- end }}
         - name: tokens
           secret: {secretName: {{ $secret }}, items: [{key: tokens.json, path: tokens.json}]}
         {{- if .Values.baselines }}

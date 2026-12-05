@@ -1,13 +1,20 @@
-import { createContext, useContext, useEffect, useState } from "react";
-import { CalendarDays, Moon, Sun } from "lucide-react";
+import { Suspense, createContext, lazy, useContext, useEffect, useState } from "react";
+import { CalendarDays, Moon, Presentation, Sun } from "lucide-react";
+import { MotionConfig } from "motion/react";
 import { State, fmtStamp, usePoll } from "./api";
 import { Mark } from "./components/common";
-import Home from "./pages/Home";
-import Overview from "./pages/Overview";
-import Incidents from "./pages/Incidents";
-import Evaluation from "./pages/Evaluation";
-import HowItWorks from "./pages/HowItWorks";
-import Fleet from "./pages/Fleet";
+import { staticHistorySnapshots, staticState } from "./staticFallback";
+import { useTour } from "./tourStore";
+import { useHistory } from "./historyStore";
+// one chunk per page: the first paint downloads only the shell and the page it opens on
+const Home = lazy(() => import("./pages/Home"));
+const Overview = lazy(() => import("./pages/Overview"));
+const Incidents = lazy(() => import("./pages/Incidents"));
+const Evaluation = lazy(() => import("./pages/Evaluation"));
+const HowItWorks = lazy(() => import("./pages/HowItWorks"));
+const Fleet = lazy(() => import("./pages/Fleet"));
+const Tour = lazy(() => import("./tour/Tour"));
+const Lab = import.meta.env.DEV ? lazy(() => import("./pages/Lab")) : () => null;
 
 interface Ctx { state: State | null; error: string | null; reload: () => void }
 const StateCtx = createContext<Ctx>({ state: null, error: null, reload: () => {} });
@@ -56,15 +63,33 @@ function ReplayControls({ state, reload }: { state: State; reload: () => void })
 
 export default function App() {
   const [route, setRoute] = useState(routeOf);
-  const { data, error, reload } = usePoll<State>("/api/state", 2000);
+  const { data, error, reload } = usePoll<State>("/api/state", 2000, staticState);
+  const addHistory = useHistory((x) => x.add);
+  const seedHistory = useHistory((x) => x.seed);
+  useEffect(() => {
+    if (data?.label.includes("static build data")) seedHistory(staticHistorySnapshots());
+    else addHistory(data);
+  }, [data, addHistory, seedHistory]);   // keep call data for the Overview replay, on every page
   useEffect(() => {
     const on = () => { setRoute(routeOf()); window.scrollTo(0, 0); };
     window.addEventListener("hashchange", on);
     return () => window.removeEventListener("hashchange", on);
   }, []);
+  const tour = useTour();
+  // P starts the presenter tour (inside the tour, P pauses; the tour handles its own keys)
+  useEffect(() => {
+    const key = (e: KeyboardEvent) => {
+      if (tour.active || e.ctrlKey || e.metaKey || e.altKey || (e.target instanceof Element && e.target.closest("input, textarea, select"))) return;
+      if (e.key.toLowerCase() === "p") tour.start();
+    };
+    window.addEventListener("keydown", key);
+    return () => window.removeEventListener("keydown", key);
+  }, [tour]);
   const current = ROUTES.find((r) => r.path === route || r.alias === route) ?? ROUTES[0];
   useEffect(() => { document.title = `${current.label} · MeshHeal AI`; }, [current]);
+  if (import.meta.env.DEV && route === "/lab") return <Suspense fallback={null}><Lab /></Suspense>;   // dev-only 3D test bench, after every hook
   return (
+    <MotionConfig reducedMotion="user">
     <StateCtx.Provider value={{ state: data, error, reload }}>
       <a className="skip" href="#content">Skip to content</a>
       <header className="top">
@@ -74,13 +99,16 @@ export default function App() {
         </nav>
         <div className="top-tools">
           {data && <ReplayControls state={data} reload={reload} />}
-          {data && <span className="chip" title={data.mode === "REPLAY" ? "Position inside the recorded run (UTC)" : "Current time (UTC)"}><CalendarDays size={16} aria-hidden="true" />{fmtStamp(data.now)}</span>}
+          {data && <span className="chip" title={data.mode === "REPLAY" ? "Position inside the recorded run (local time)" : "Current time (local)"}><CalendarDays size={16} aria-hidden="true" />{fmtStamp(data.now)}</span>}
           {data && <span className={`chip status ${data.mode === "REPLAY" ? "warn" : "ok"}${data.status.controller_running ? " pulse" : ""}`} title={data.label}>{data.mode}</span>}
+          <button className="icon-btn present" type="button" onClick={tour.start} aria-label="Start the presenter tour (P)" title="Presenter tour (P)"><Presentation size={18} aria-hidden="true" /></button>
           <ThemeToggle />
         </div>
       </header>
-      <main id="content" tabIndex={-1}>{current.el}</main>
-      {current.path !== "/" && current.path !== "/fleet" && <footer className="footer">MeshHeal AI · 5th-semester mini project · one testbed (Istio Bookinfo), 8 fault episodes. See the Evaluation page for what this does and does not show.</footer>}
+      <main id="content" tabIndex={-1} className={current.path === "/" ? "main-full" : undefined}><Suspense fallback={<div className="page-loading" aria-busy="true" />}>{current.el}</Suspense></main>
+      {current.path !== "/" && current.path !== "/fleet" && <footer className="footer">MeshHeal AI · final-year project · two applications (Bookinfo, Online Boutique) on one laptop cluster, injected faults. The Evaluation page says what this does and does not show.</footer>}
+      {tour.active && <Suspense fallback={null}><Tour /></Suspense>}
     </StateCtx.Provider>
+    </MotionConfig>
   );
 }
