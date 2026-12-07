@@ -1,0 +1,17 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "cd Frontend_v3 && npm ci",
+  "buildCommand": "cd Frontend_v3 && npm run build",
+  "outputDirectory": "Frontend_v3/dist",
+  "rewrites": [
+    {
+      "source": "/api/v1/:path*",
+      "destination": "https://sells-lectures-notification-vacation.trycloudflare.com/api/v1/:path*"
+    },
+    {
+      "source": "/api/:path*",
+      "destination": "https://syntax-contents-midi-carrying.trycloudflare.com/api/:path*"
+    }
+  ]
+}
