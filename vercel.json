@@ -7,11 +7,11 @@
   "rewrites": [
     {
       "source": "/api/v1/:path*",
-      "destination": "https://professionals-attorneys-firms-pontiac.trycloudflare.com/api/v1/:path*"
+      "destination": "https://sells-lectures-notification-vacation.trycloudflare.com/api/v1/:path*"
     },
     {
       "source": "/api/:path*",
-      "destination": "https://theories-sure-rows-automation.trycloudflare.com/api/:path*"
+      "destination": "https://syntax-contents-midi-carrying.trycloudflare.com/api/:path*"
     }
   ]
 }
